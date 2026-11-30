@@ -10,8 +10,20 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
+    :root {
+      --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+    }
     body {
       font-family: 'Inter', sans-serif;
+    }
+    button {
+      transition: transform 140ms var(--ease-out), background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+    }
+    button:active:not(:disabled) {
+      transform: scale(0.97);
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
     }
     .custom-scrollbar::-webkit-scrollbar {
       width: 6px;
@@ -61,7 +73,7 @@
     </div>
   </header>
 
-  <!-- Sub-Navigasi Admin (Peserta, Tryout, Keamanan) -->
+  <!-- Sub-Navigasi Admin (Peserta, Tryout) -->
   <nav id="adminSubNav" class="hidden bg-white border-b border-slate-200 sticky top-16 z-20 shadow-xs">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center gap-2 py-2.5 overflow-x-auto">
       <button id="subNavUsersBtn" type="button" data-admin-tab="users" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-900 text-white shadow-xs transition shrink-0">
@@ -69,9 +81,6 @@
       </button>
       <button id="subNavTryoutBtn" type="button" data-admin-tab="tryout" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition shrink-0">
         Tryout
-      </button>
-      <button id="subNavSecurityBtn" type="button" data-admin-tab="security" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition shrink-0">
-        Keamanan
       </button>
     </div>
   </nav>
@@ -160,347 +169,205 @@
 
     <!-- VIEW 6: BERANDA ADMINISTRATOR -->
     <section id="viewAdminDashboard" class="hidden space-y-6">
-      <!-- Header Panel Administrator -->
-      <div class="bg-gradient-to-br from-slate-900 via-slate-800 to-indigo-950 rounded-2xl p-6 text-white shadow-md">
-        <div class="space-y-1">
-          <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight">Beranda Administrator</h2>
-          <p class="text-xs sm:text-sm text-slate-300">
-            Seluruh menu pengelolaan akun peserta, pembuatan paket try out, soal &amp; point, token akses, serta keamanan administrator dalam satu halaman.
-          </p>
-        </div>
-      </div>
-
       <!-- TAB 1: PEMBUATAN & DAFTAR AKUN PESERTA -->
-      <div id="adminPanelUsers" class="space-y-6">
+      <div id="adminPanelUsers" class="space-y-5">
         <!-- Ringkasan Statistik -->
-        <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs flex items-center justify-between">
-          <div>
-            <span class="text-xs font-medium text-slate-500">Total Akun Peserta</span>
-            <p id="adminStatTotalUsers" class="text-2xl font-extrabold text-slate-900 mt-0.5">0</p>
-          </div>
-          <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 font-semibold text-xs">Terdaftar</span>
+        <div class="bg-white px-5 py-4 rounded-2xl border border-slate-200 shadow-xs flex items-center justify-between">
+          <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Total Akun Peserta</span>
+          <p id="adminStatTotalUsers" class="text-2xl font-extrabold text-slate-900 tabular-nums">0</p>
         </div>
 
         <!-- Form Buat Akun Peserta Baru -->
-        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4">
-          <div>
-            <h3 class="text-base font-bold text-slate-900">Buat Akun Peserta Baru</h3>
-            <p class="text-xs text-slate-500 mt-0.5">Isi nama, username, dan password untuk peserta baru.</p>
-          </div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-4">
+          <h3 class="text-base font-bold text-slate-900">Buat Akun Peserta</h3>
 
           <form id="adminCreateUserForm" class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-end">
             <div class="sm:col-span-3">
-              <label for="adminNewFullNameInput" class="block text-xs font-semibold text-slate-700 mb-1">Nama</label>
-              <input id="adminNewFullNameInput" type="text" required placeholder="Contoh: Budi Santoso" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500" />
+              <label for="adminNewFullNameInput" class="block text-xs font-semibold text-slate-700 mb-1.5">Nama</label>
+              <input id="adminNewFullNameInput" type="text" required placeholder="Nama lengkap" class="w-full h-10 px-3.5 rounded-xl border border-slate-300 bg-white text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500" />
             </div>
             <div class="sm:col-span-3">
-              <label for="adminNewUsernameInput" class="block text-xs font-semibold text-slate-700 mb-1">Username</label>
-              <input id="adminNewUsernameInput" type="text" required placeholder="Contoh: peserta01" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 bg-white font-mono text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500" />
+              <label for="adminNewUsernameInput" class="block text-xs font-semibold text-slate-700 mb-1.5">Username</label>
+              <input id="adminNewUsernameInput" type="text" required placeholder="peserta01" class="w-full h-10 px-3.5 rounded-xl border border-slate-300 bg-white font-mono text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500" />
             </div>
             <div class="sm:col-span-3">
-              <label for="adminNewPasswordInput" class="block text-xs font-semibold text-slate-700 mb-1">Password</label>
-              <input id="adminNewPasswordInput" type="text" required placeholder="Contoh: lulus2026" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 bg-white font-mono text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500" />
+              <label for="adminNewPasswordInput" class="block text-xs font-semibold text-slate-700 mb-1.5">Password</label>
+              <input id="adminNewPasswordInput" type="text" required placeholder="Password" class="w-full h-10 px-3.5 rounded-xl border border-slate-300 bg-white font-mono text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500" />
             </div>
             <div class="sm:col-span-3">
-              <button type="submit" class="w-full py-2.5 px-4 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm transition shadow-xs">
-                + Buat Akun Peserta
+              <button type="submit" class="w-full h-10 px-4 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm shadow-xs">
+                + Buat Akun
               </button>
             </div>
           </form>
         </div>
 
         <!-- Tabel Daftar Akun Peserta -->
-        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-5">
-          <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-100 pb-4">
-            <div>
-              <h2 class="text-lg font-bold text-slate-900">Daftar Akun Peserta</h2>
-              <p class="text-xs sm:text-sm text-slate-500">Kelola username, password, dan data akun peserta.</p>
-            </div>
-            <div class="flex flex-wrap items-center gap-2">
-              <span class="px-3 py-1.5 rounded-xl bg-blue-50 text-blue-700 font-semibold text-xs border border-blue-100">
-                Total: <strong id="adminUserTotalBadge">0</strong> Akun
-              </span>
-            </div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-4">
+          <div class="flex items-center justify-between gap-4 border-b border-slate-100 pb-3.5">
+            <h2 class="text-base font-bold text-slate-900">Daftar Akun Peserta</h2>
+            <span class="px-3 py-1 rounded-xl bg-blue-50 text-blue-700 font-semibold text-xs border border-blue-100 tabular-nums">
+              <strong id="adminUserTotalBadge">0</strong> Akun
+            </span>
           </div>
 
           <div id="adminUsersTableContainer" class="overflow-x-auto"></div>
         </div>
       </div>
 
-      <!-- BAGIAN 2: KEAMANAN ADMINISTRATOR & TOKEN UJIAN -->
-      <div id="adminPanelSecurity" class="space-y-6">
-        <!-- Pengaturan Token Akses Try Out -->
-        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
-          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-            <div>
-              <h3 class="text-base font-bold text-slate-900">Token Akses Try Out</h3>
-              <p class="text-xs text-slate-500 mt-0.5">Token ini wajib dimasukkan peserta sebelum memulai simulasi Try Out.</p>
-            </div>
-            <form id="updateExamTokenForm" class="flex flex-wrap sm:flex-nowrap items-end gap-2.5">
-              <div>
-                <label for="adminExamTokenInput" class="block text-xs text-slate-700 font-semibold mb-1">Token Aktif</label>
-                <input id="adminExamTokenInput" type="text" required class="px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-300 text-slate-900 font-mono font-bold text-sm uppercase tracking-widest w-40 focus:outline-none focus:ring-2 focus:ring-blue-500" />
+      <!-- BAGIAN 2: MANAJEMEN PROJEK TRY OUT -->
+      <div id="adminPanelTryout" class="space-y-5">
+        <div id="projectListView" class="space-y-5">
+          <!-- Card 1: Buat Projek Try Out Baru -->
+          <div class="bg-slate-900 text-white rounded-2xl border border-slate-800 p-5 sm:p-6 shadow-sm space-y-4">
+            <h3 class="text-base font-bold text-amber-400">Buat Try Out</h3>
+
+            <form id="createTryoutPackageForm" class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-end">
+              <div class="sm:col-span-6">
+                <label for="newTryoutTitleInput" class="block text-xs font-semibold text-slate-300 mb-1.5">Nama Projek</label>
+                <input id="newTryoutTitleInput" type="text" required placeholder="Contoh: Try Out Batch 1" class="w-full h-10 px-3.5 rounded-xl bg-slate-800 border border-slate-600 text-white text-sm focus:outline-none focus:ring-2 focus:ring-amber-400" />
               </div>
-              <button id="generateRandomTokenBtn" type="button" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold text-xs transition">
-                Acak
-              </button>
-              <button type="submit" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs sm:text-sm transition shadow-xs">
-                Simpan Token
-              </button>
-            </form>
-          </div>
-        </div>
-
-        <!-- Identitas & Kredensial Admin (Hanya 1 Akun Admin) -->
-        <div id="adminSecurityPanel" class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-5">
-          <div class="pb-4 border-b border-slate-100">
-            <h3 class="text-base font-bold text-slate-900">Keamanan &amp; Kredensial Administrator</h3>
-            <p class="text-xs text-slate-500 mt-0.5">Ubah username atau password untuk akun admin utama.</p>
-          </div>
-
-          <form id="adminIdentityForm" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <div>
-              <label for="adminUsernameInput" class="block text-xs font-semibold text-slate-700 mb-1">Username Admin</label>
-              <input id="adminUsernameInput" type="text" required class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-300 text-slate-900 font-mono text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
-            </div>
-            <div>
-              <label for="adminNewPassInput" class="block text-xs font-semibold text-slate-700 mb-1">Password Baru (Opsional)</label>
-              <input id="adminNewPassInput" type="password" placeholder="Kosongkan jika tetap" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-300 text-slate-900 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
-            </div>
-            <div class="sm:col-span-2 flex justify-end pt-1">
-              <button type="submit" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs sm:text-sm transition shadow-xs">
-                Simpan Perubahan Admin
-              </button>
-            </div>
-          </form>
-        </div>
-      </div>
-
-      <!-- BAGIAN 3: BUAT TRY OUT (PAKET, SOAL & PENGATURAN POINT) -->
-      <div id="adminPanelTryout" class="space-y-6">
-        <div id="adminTryoutManagerSection" class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-6">
-        <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-200 pb-4">
-          <div>
-            <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-700 border border-indigo-200 text-xs font-bold mb-1.5">
-              <span>✨ Kolom Manajemen Try Out Baru & Passing Grade</span>
-            </div>
-            <h2 class="text-xl font-extrabold text-slate-900">Kelola Paket Try Out Baru, Passing Grade, Token & Soal</h2>
-            <p class="text-xs sm:text-sm text-slate-500">
-              Buat paket Try Out baru lengkap dengan <strong>Passing Grade per subtes (TWK, TIU, TKP)</strong> dan <strong>Password / Token Akses</strong>. Jika peserta gagal memenuhi salah satu Passing Grade kategori, maka otomatis dinyatakan <strong>Tidak Lulus Keseluruhan</strong>.
-            </p>
-          </div>
-          <span class="px-3.5 py-1.5 rounded-xl bg-slate-900 text-amber-400 font-bold text-xs">
-            Total Paket Try Out: <strong id="adminTryoutPackagesCount">1</strong>
-          </span>
-        </div>
-
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-          <!-- Kolom Kiri (5 Cols): Buat Paket Try Out Baru + Passing Grade + Token -->
-          <div class="lg:col-span-5 space-y-4">
-            <form id="createTryoutPackageForm" class="p-5 rounded-2xl bg-slate-900 text-white space-y-4 shadow-sm">
-              <div class="flex items-center justify-between border-b border-slate-700 pb-2.5">
-                <h3 class="font-bold text-sm text-amber-400">+ Buat Paket Try Out, Token & Passing Grade</h3>
-                <span class="text-[11px] text-slate-400">Wajib Lulus Semua Subtes</span>
-              </div>
-
-              <div>
-                <label for="newTryoutTitleInput" class="block text-xs font-semibold text-slate-300 mb-1">Nama Paket Try Out Baru</label>
-                <input id="newTryoutTitleInput" type="text" required placeholder="Contoh: Try Out Akbar SKD Batch 2" class="w-full px-3.5 py-2 rounded-xl bg-slate-800 border border-slate-600 text-white text-sm focus:outline-none focus:ring-2 focus:ring-amber-400" />
-              </div>
-
-              <div class="grid grid-cols-2 gap-3">
-                <div>
-                  <label for="newTryoutTokenInput" class="block text-xs font-semibold text-amber-300 mb-1">Password / Token Baru</label>
-                  <div class="flex gap-1.5">
-                    <input id="newTryoutTokenInput" type="text" required placeholder="BATCH2" class="w-full px-3 py-2 rounded-xl bg-slate-800 border border-amber-400/50 text-amber-300 font-mono font-bold text-sm uppercase tracking-wider focus:outline-none" />
-                    <button id="randomNewTryoutTokenBtn" type="button" title="Acak Token" class="px-2.5 py-2 rounded-xl bg-slate-700 hover:bg-slate-600 text-xs font-bold shrink-0">
-                      🎲
-                    </button>
-                  </div>
-                </div>
-                <div>
-                  <label for="newTryoutDurationInput" class="block text-xs font-semibold text-slate-300 mb-1">Durasi Default (Menit)</label>
-                  <input id="newTryoutDurationInput" type="number" min="5" max="180" value="30" required class="w-full px-3 py-2 rounded-xl bg-slate-800 border border-slate-600 text-white text-sm focus:outline-none" />
+              <div class="sm:col-span-4">
+                <label for="newTryoutTokenInput" class="block text-xs font-semibold text-amber-300 mb-1.5">Token Akses</label>
+                <div class="flex gap-1.5">
+                  <input id="newTryoutTokenInput" type="text" required placeholder="TOKEN1" class="w-full h-10 px-3 rounded-xl bg-slate-800 border border-amber-400/50 text-amber-300 font-mono font-bold text-sm uppercase tracking-wider focus:outline-none" />
+                  <button id="randomNewTryoutTokenBtn" type="button" title="Acak Token" class="h-10 px-3 rounded-xl bg-slate-700 hover:bg-slate-600 text-xs font-bold shrink-0">🎲</button>
                 </div>
               </div>
-
-              <!-- Pengaturan Passing Grade Saat Membuat Try Out -->
-              <div class="p-3.5 rounded-xl bg-slate-800/90 border border-slate-700 space-y-2.5">
-                <div class="flex items-center justify-between">
-                  <span class="text-xs font-bold text-emerald-300">Ambang Batas (Passing Grade) Subtes</span>
-                  <span class="text-[10px] text-slate-400">Gagal 1 = Tidak Lulus</span>
-                </div>
-                <div class="grid grid-cols-3 gap-2">
-                  <div>
-                    <label for="newTryoutPgTwkInput" class="block text-[11px] font-semibold text-rose-300 mb-1">PG TWK</label>
-                    <input id="newTryoutPgTwkInput" type="number" min="0" max="500" value="65" required class="w-full px-2.5 py-1.5 rounded-lg bg-slate-900 border border-slate-600 text-white font-bold text-xs focus:outline-none" />
-                  </div>
-                  <div>
-                    <label for="newTryoutPgTiuInput" class="block text-[11px] font-semibold text-blue-300 mb-1">PG TIU</label>
-                    <input id="newTryoutPgTiuInput" type="number" min="0" max="500" value="80" required class="w-full px-2.5 py-1.5 rounded-lg bg-slate-900 border border-slate-600 text-white font-bold text-xs focus:outline-none" />
-                  </div>
-                  <div>
-                    <label for="newTryoutPgTkpInput" class="block text-[11px] font-semibold text-emerald-300 mb-1">PG TKP</label>
-                    <input id="newTryoutPgTkpInput" type="number" min="0" max="500" value="166" required class="w-full px-2.5 py-1.5 rounded-lg bg-slate-900 border border-slate-600 text-white font-bold text-xs focus:outline-none" />
-                  </div>
-                </div>
-              </div>
-
-              <button type="submit" class="w-full py-2.5 px-4 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-xs sm:text-sm transition shadow-sm">
-                + Buat Paket Try Out & Simpan Passing Grade
-              </button>
-            </form>
-
-            <!-- Daftar Paket Try Out yang Tersedia -->
-            <div class="space-y-2.5">
-              <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500">Daftar Paket Try Out (Klik untuk Kelola Soal & PG)</h4>
-              <div id="adminTryoutPackagesList" class="space-y-2.5 max-h-96 overflow-y-auto custom-scrollbar pr-1"></div>
-            </div>
-          </div>
-
-          <!-- Kolom Kanan (7 Cols): Detail Paket Try Out Terpilih (Edit Token, Passing Grade & Tambah Soal di Dalamnya) -->
-          <div class="lg:col-span-7 bg-slate-50 rounded-2xl border border-slate-200 p-5 space-y-5">
-            <!-- Header Paket Terpilih & Edit Password/Token + Passing Grade Paket -->
-            <div class="bg-white p-4 rounded-xl border border-slate-200 space-y-4">
-              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-3">
-                <div>
-                  <span class="text-[11px] font-bold uppercase tracking-wider text-indigo-600">Paket Try Out Sedang Dikelola:</span>
-                  <h3 id="selectedTryoutPkgTitle" class="text-base sm:text-lg font-extrabold text-slate-900">Try Out Utama SKD CPNS</h3>
-                  <p id="selectedTryoutPkgMeta" class="text-xs text-slate-500">Jumlah Soal: 15 Butir</p>
-                </div>
-              </div>
-
-              <form id="updateSelectedPkgTokenForm" class="grid grid-cols-2 sm:grid-cols-5 gap-2.5 items-end">
-                <div class="col-span-2 sm:col-span-1">
-                  <label for="selectedPkgTokenInput" class="block text-[10px] font-bold uppercase text-amber-800 mb-1">Token Paket</label>
-                  <input id="selectedPkgTokenInput" type="text" required class="w-full px-2.5 py-1.5 rounded-lg border-2 border-amber-400 bg-amber-50 font-mono font-extrabold text-xs uppercase text-slate-900 focus:outline-none" />
-                </div>
-                <div>
-                  <label for="selectedPkgPgTwkInput" class="block text-[10px] font-bold uppercase text-rose-700 mb-1">PG TWK</label>
-                  <input id="selectedPkgPgTwkInput" type="number" min="0" max="500" required class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 font-bold text-xs text-slate-900 focus:outline-none" />
-                </div>
-                <div>
-                  <label for="selectedPkgPgTiuInput" class="block text-[10px] font-bold uppercase text-blue-700 mb-1">PG TIU</label>
-                  <input id="selectedPkgPgTiuInput" type="number" min="0" max="500" required class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 font-bold text-xs text-slate-900 focus:outline-none" />
-                </div>
-                <div>
-                  <label for="selectedPkgPgTkpInput" class="block text-[10px] font-bold uppercase text-emerald-700 mb-1">PG TKP</label>
-                  <input id="selectedPkgPgTkpInput" type="number" min="0" max="500" required class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 font-bold text-xs text-slate-900 focus:outline-none" />
-                </div>
-                <button type="submit" class="col-span-2 sm:col-span-1 py-2 px-3 rounded-lg bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs transition">
-                  Update Paket
+              <div class="sm:col-span-2">
+                <button type="submit" class="w-full h-10 px-4 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-xs sm:text-sm shadow-sm">
+                  + Buat Projek
                 </button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Daftar Try Out -->
+          <div class="space-y-3">
+            <h3 class="text-sm font-bold uppercase tracking-wider text-slate-500">Daftar Try Out</h3>
+            <div id="adminTryoutPackagesList" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+          </div>
+        </div>
+
+          <!-- Panel Detail & Pengaturan Projek (Muncul saat projek diklik) -->
+          <div id="selectedProjectPanel" class="hidden space-y-5">
+            <!-- Card Header & Pengaturan Projek -->
+            <div class="bg-white p-5 sm:p-6 rounded-2xl border border-slate-200 shadow-sm space-y-5">
+              <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
+                <div class="space-y-1.5">
+                  <button id="backToProjectListBtn" type="button" class="inline-flex items-center gap-1.5 text-xs font-bold text-blue-600 hover:text-blue-800">
+                    &larr; Kembali ke Daftar Try Out
+                  </button>
+                  <div class="flex items-center gap-2.5 flex-wrap">
+                    <h3 id="selectedTryoutPkgTitle" class="text-lg sm:text-xl font-extrabold text-slate-900">-</h3>
+                    <span id="selectedTryoutPkgStatusBadge" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-slate-100 text-slate-600">BELUM DIMULAI</span>
+                  </div>
+                  <p id="selectedTryoutPkgMeta" class="text-xs font-medium text-slate-500 tabular-nums">0 Soal • 30 Menit</p>
+                </div>
+                <div class="flex items-center gap-2">
+                  <button id="toggleSelectedPkgStartBtn" type="button" class="h-10 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm shadow-xs">
+                    Mulai Projek
+                  </button>
+                  <button id="deleteSelectedPkgBtn" type="button" class="h-10 px-4 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold text-xs sm:text-sm">
+                    Hapus
+                  </button>
+                </div>
+              </div>
+
+              <form id="updateSelectedPkgTokenForm" class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-end">
+                <div class="sm:col-span-5">
+                  <label for="selectedPkgTitleInput" class="block text-xs font-semibold text-slate-700 mb-1.5">Nama Projek</label>
+                  <input id="selectedPkgTitleInput" type="text" required class="w-full h-10 px-3.5 rounded-xl border border-slate-300 font-semibold text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500" />
+                </div>
+                <div class="sm:col-span-3">
+                  <label for="selectedPkgTokenInput" class="block text-xs font-semibold text-amber-800 mb-1.5">Token Akses</label>
+                  <input id="selectedPkgTokenInput" type="text" required class="w-full h-10 px-3.5 rounded-xl border-2 border-amber-400 bg-amber-50 font-mono font-extrabold text-sm uppercase text-slate-900 focus:outline-none" />
+                </div>
+                <div class="sm:col-span-2">
+                  <label for="selectedPkgDurationInput" class="block text-xs font-semibold text-slate-700 mb-1.5">Durasi (Menit)</label>
+                  <input id="selectedPkgDurationInput" type="number" min="1" max="300" required class="w-full h-10 px-3.5 rounded-xl border border-slate-300 font-bold text-sm text-slate-900 tabular-nums focus:outline-none focus:ring-2 focus:ring-blue-500" />
+                </div>
+                <div class="sm:col-span-2">
+                  <button type="submit" class="w-full h-10 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs sm:text-sm">
+                    Simpan
+                  </button>
+                </div>
               </form>
             </div>
 
-            <!-- Form Buat Soal & Tentukan Point -->
-            <form id="tryoutCreateQuestionForm" class="bg-white p-4 rounded-xl border border-slate-200 space-y-3.5">
-              <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2">
-                <h4 class="font-bold text-sm text-slate-900">+ Buat Soal &amp; Tentukan Point</h4>
-                <span class="text-[11px] font-semibold text-blue-600">Otomatis masuk ke paket terpilih</span>
-              </div>
+            <!-- Grid 2 Kolom: Tambah Soal (Kiri) & Daftar Soal (Kanan) -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+              <!-- Form Tambah Soal & Point -->
+              <form id="tryoutCreateQuestionForm" class="lg:col-span-7 bg-white p-5 sm:p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+                <h4 class="font-bold text-base text-slate-900 border-b border-slate-100 pb-3">Tambah Soal</h4>
 
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <div>
-                  <label for="tryoutQCategory" class="block text-xs font-semibold text-slate-700 mb-1">Kategori Subtes</label>
-                  <select id="tryoutQCategory" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm font-semibold bg-white">
-                    <option value="TWK">TWK (Wawasan Kebangsaan)</option>
-                    <option value="TIU">TIU (Intelegensia Umum)</option>
-                    <option value="TKP">TKP (Karakteristik Pribadi)</option>
-                  </select>
-                </div>
-                <div id="tryoutTwkTiuPointsWrap" class="grid grid-cols-3 gap-2">
+                <div class="grid grid-cols-3 gap-3">
                   <div>
-                    <label for="tryoutQCorrectIndex" class="block text-[11px] font-semibold text-slate-700 mb-1">Kunci</label>
-                    <select id="tryoutQCorrectIndex" class="w-full px-2 py-2 rounded-xl border border-slate-300 text-xs font-bold bg-white">
+                    <label for="tryoutQCorrectIndex" class="block text-xs font-semibold text-slate-700 mb-1.5">Kunci</label>
+                    <select id="tryoutQCorrectIndex" class="w-full h-10 px-3 rounded-xl border border-slate-300 text-sm font-bold bg-white">
                       <option value="0">A</option>
                       <option value="1">B</option>
                       <option value="2">C</option>
-                      <option value="3">D</option>
-                      <option value="4">E</option>
                     </select>
                   </div>
                   <div>
-                    <label for="tryoutPointCorrect" class="block text-[11px] font-semibold text-emerald-700 mb-1">Point Benar</label>
-                    <input id="tryoutPointCorrect" type="number" min="0" max="100" value="5" required class="w-full px-2 py-2 rounded-xl border border-slate-300 text-xs font-bold text-center" />
+                    <label for="tryoutPointCorrect" class="block text-xs font-semibold text-emerald-700 mb-1.5">Point Benar</label>
+                    <input id="tryoutPointCorrect" type="number" min="0" max="100" value="5" required class="w-full h-10 px-3 rounded-xl border border-slate-300 text-sm font-bold text-center tabular-nums" />
                   </div>
                   <div>
-                    <label for="tryoutPointWrong" class="block text-[11px] font-semibold text-rose-700 mb-1">Point Salah</label>
-                    <input id="tryoutPointWrong" type="number" min="-50" max="100" value="0" required class="w-full px-2 py-2 rounded-xl border border-slate-300 text-xs font-bold text-center" />
+                    <label for="tryoutPointWrong" class="block text-xs font-semibold text-rose-700 mb-1.5">Point Salah</label>
+                    <input id="tryoutPointWrong" type="number" min="-50" max="100" value="0" required class="w-full h-10 px-3 rounded-xl border border-slate-300 text-sm font-bold text-center tabular-nums" />
                   </div>
                 </div>
-              </div>
 
-              <!-- Point per Opsi (Khusus TKP) -->
-              <div id="tryoutTkpPointsWrap" class="hidden p-3 rounded-xl bg-emerald-50/70 border border-emerald-200 space-y-2">
-                <span class="block text-xs font-bold text-emerald-900">Tentukan Point Masing-Masing Opsi (TKP):</span>
-                <div class="grid grid-cols-5 gap-2">
-                  <div>
-                    <label for="tryoutTkpPointA" class="block text-[11px] font-semibold text-slate-700 mb-0.5 text-center">Point A</label>
-                    <input id="tryoutTkpPointA" type="number" min="0" max="100" value="5" class="w-full px-2 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-bold text-center" />
+                <div class="space-y-2">
+                  <div class="flex items-center justify-between gap-2">
+                    <label for="tryoutQImageFile" class="block text-xs font-semibold text-slate-700">Gambar Soal (Opsional)</label>
+                    <button id="tryoutQImageClearBtn" type="button" class="hidden text-xs font-semibold text-rose-600 hover:text-rose-800">Hapus Gambar</button>
                   </div>
-                  <div>
-                    <label for="tryoutTkpPointB" class="block text-[11px] font-semibold text-slate-700 mb-0.5 text-center">Point B</label>
-                    <input id="tryoutTkpPointB" type="number" min="0" max="100" value="4" class="w-full px-2 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-bold text-center" />
-                  </div>
-                  <div>
-                    <label for="tryoutTkpPointC" class="block text-[11px] font-semibold text-slate-700 mb-0.5 text-center">Point C</label>
-                    <input id="tryoutTkpPointC" type="number" min="0" max="100" value="3" class="w-full px-2 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-bold text-center" />
-                  </div>
-                  <div>
-                    <label for="tryoutTkpPointD" class="block text-[11px] font-semibold text-slate-700 mb-0.5 text-center">Point D</label>
-                    <input id="tryoutTkpPointD" type="number" min="0" max="100" value="2" class="w-full px-2 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-bold text-center" />
-                  </div>
-                  <div>
-                    <label for="tryoutTkpPointE" class="block text-[11px] font-semibold text-slate-700 mb-0.5 text-center">Point E</label>
-                    <input id="tryoutTkpPointE" type="number" min="0" max="100" value="1" class="w-full px-2 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-bold text-center" />
+                  <input id="tryoutQImageFile" type="file" accept="image/*" class="block w-full text-xs text-slate-600 file:mr-3 file:py-2 file:px-3.5 file:rounded-xl file:border file:border-slate-300 file:text-xs file:font-semibold file:bg-slate-50 file:text-slate-700 hover:file:bg-slate-100" />
+                  <div id="tryoutQImagePreviewWrap" class="hidden pt-1">
+                    <img id="tryoutQImagePreview" alt="Preview Gambar Soal" class="max-h-40 rounded-lg border border-slate-200 object-contain bg-white" />
                   </div>
                 </div>
-              </div>
 
-              <div>
-                <label for="tryoutQText" class="block text-xs font-semibold text-slate-700 mb-1">Pertanyaan Soal</label>
-                <textarea id="tryoutQText" rows="2" required placeholder="Tuliskan pertanyaan soal..." class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
-              </div>
+                <div>
+                  <label for="tryoutQText" class="block text-xs font-semibold text-slate-700 mb-1.5">Pertanyaan</label>
+                  <textarea id="tryoutQText" rows="2" required placeholder="Tuliskan pertanyaan soal..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+                </div>
 
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                <input id="tryoutOptA" type="text" required placeholder="Pilihan A" class="px-3 py-1.5 rounded-xl border border-slate-300 text-xs sm:text-sm" />
-                <input id="tryoutOptB" type="text" required placeholder="Pilihan B" class="px-3 py-1.5 rounded-xl border border-slate-300 text-xs sm:text-sm" />
-                <input id="tryoutOptC" type="text" required placeholder="Pilihan C" class="px-3 py-1.5 rounded-xl border border-slate-300 text-xs sm:text-sm" />
-                <input id="tryoutOptD" type="text" required placeholder="Pilihan D" class="px-3 py-1.5 rounded-xl border border-slate-300 text-xs sm:text-sm" />
-                <input id="tryoutOptE" type="text" required placeholder="Pilihan E" class="sm:col-span-2 px-3 py-1.5 rounded-xl border border-slate-300 text-xs sm:text-sm" />
-              </div>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                  <input id="tryoutOptA" type="text" required placeholder="Pilihan A" class="h-10 px-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+                  <input id="tryoutOptB" type="text" required placeholder="Pilihan B" class="h-10 px-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+                  <input id="tryoutOptC" type="text" required placeholder="Pilihan C" class="h-10 px-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+                </div>
 
-              <div>
-                <label for="tryoutQExplanation" class="block text-xs font-semibold text-slate-700 mb-1">Pembahasan Soal</label>
-                <textarea id="tryoutQExplanation" rows="2" required placeholder="Tuliskan pembahasan singkat..." class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
-              </div>
+                <div>
+                  <label for="tryoutQExplanation" class="block text-xs font-semibold text-slate-700 mb-1.5">Pembahasan (Opsional)</label>
+                  <textarea id="tryoutQExplanation" rows="2" placeholder="Tuliskan pembahasan singkat..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+                </div>
 
-              <button type="submit" class="w-full py-2.5 px-4 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs sm:text-sm transition shadow-xs">
-                + Simpan Soal &amp; Point ke Paket
-              </button>
-            </form>
+                <button type="submit" class="w-full h-10 px-4 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm shadow-xs">
+                  + Tambah Soal
+                </button>
+              </form>
 
-            <!-- Daftar Soal dalam Paket Terpilih -->
-            <div class="bg-white p-4 rounded-xl border border-slate-200 space-y-2.5">
-              <div class="flex items-center justify-between">
-                <h4 class="text-xs font-bold uppercase tracking-wider text-slate-600">Daftar Soal dalam Paket Ini</h4>
-                <span id="selectedPkgQuestionCountBadge" class="text-xs font-semibold text-blue-700 bg-blue-50 px-2.5 py-0.5 rounded-lg">0 Soal</span>
+              <!-- Daftar Soal dalam Projek Terpilih -->
+              <div class="lg:col-span-5 bg-white p-5 sm:p-6 rounded-2xl border border-slate-200 shadow-sm space-y-3.5">
+                <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                  <h4 class="text-sm font-bold text-slate-900">Daftar Soal</h4>
+                  <span id="selectedPkgQuestionCountBadge" class="text-xs font-bold text-blue-700 bg-blue-50 px-2.5 py-1 rounded-lg tabular-nums">0 Soal</span>
+                </div>
+                <div id="selectedPkgQuestionsList" class="divide-y divide-slate-100 max-h-[540px] overflow-y-auto custom-scrollbar pr-1"></div>
               </div>
-              <div id="selectedPkgQuestionsList" class="space-y-2 max-h-72 overflow-y-auto custom-scrollbar pr-1"></div>
             </div>
           </div>
-        </div>
-      </div>
       </div>
     </section>
 
   </main>
 
   <script>
-    // Soal Standar SKD CPNS (TWK, TIU, TKP)
-    const DEFAULT_QUESTIONS = [];
-
     const STORAGE_KEYS = {
       QUESTIONS: 'cpns_cat_questions_v1',
       HISTORY: 'cpns_cat_history_v1',
@@ -510,49 +377,28 @@
       ADMIN_PROFILE: 'cpns_cat_superadmin_profile_v1',
       EXAM_TOKEN: 'cpns_cat_exam_token_v1',
       PACKAGES: 'cpns_cat_tryout_packages_v1',
+      PACKAGE_STATUSES: 'cpns_cat_pkg_statuses_v1',
       LAST_MODIFIED: 'cpns_cat_last_modified_v1'
     };
 
     // State Aplikasi
     let questionBank = [];
     let tryoutPackages = []; // [{ id, title, token, durationMin, pgTwk, pgTiu, pgTkp, questions: [] }]
-    let selectedAdminPackageId = 'pkg-default';
-    let selectedHomePackageId = 'pkg-default';
+    let packageStatuses = {}; // { [pkgId]: boolean }
+    let selectedAdminPackageId = '';
     let historyRecords = [];
     let registeredUsers = []; // [{ username, fullName, email, phone, password, verified, isAdmin, createdAt }] // 'users' | 'history' | 'questions'
     let localLastModified = 0;
     let isApplyingRemoteState = false;
-    let adminPassword = 'admin123';
+    let adminPassword = 'media';
     let adminProfile = {
-      username: 'admin',
+      username: 'media',
       email: 'admin@ourhomestudy.id',
       displayName: 'ADMIN Our Home Study',
-      password: 'admin123'
+      password: 'media'
     };
     let activeExamToken = 'CPNS2026';
-    let adminPreviewingUser = null;
     let currentUser = null; // { username, displayName, email, phone, role: 'user' | 'admin', isAdminAccount }
-
-    let homeChartInstance = null;
-    let fullHistoryChartInstance = null;
-
-    let activeExam = {
-      packageId: 'pkg-default',
-      packageTitle: 'Try Out Utama SKD CPNS',
-      pgTwk: 15,
-      pgTiu: 15,
-      pgTkp: 18,
-      participantName: 'Calon ASN 2026',
-      categoryFilter: 'ALL',
-      questions: [],
-      currentIndex: 0,
-      answers: {},
-      doubts: {},
-      durationSeconds: 1800,
-      remainingSeconds: 1800,
-      timerInterval: null,
-      lastResult: null
-    };
 
     // Multi-Layer Persistent Storage (Embedded Snapshot + IndexedDB + localStorage + window.name + Supabase)
     const memoryCacheStore = {};
@@ -701,18 +547,14 @@
 
     // Supabase Cloud Sync
     function updateCloudStatusIndicator(text, status = 'ok') {
-      const dot = document.getElementById('cloudSyncStatusDot');
-      const badge = document.getElementById('cloudSyncStatusBadge');
       const hDot = document.getElementById('headerCloudDot');
       const hText = document.getElementById('headerCloudText');
-      if (badge) badge.textContent = text;
       if (hText) {
         hText.textContent = status === 'ok' ? 'Supabase Aktif' : status === 'sync' ? 'Menyimpan...' : 'Mode Lokal';
       }
       const dotClass = 'w-2 h-2 rounded-full ' + (
         status === 'ok' ? 'bg-emerald-400' : status === 'sync' ? 'bg-blue-400 animate-ping' : 'bg-amber-400'
       );
-      if (dot) dot.className = dotClass;
       if (hDot) hDot.className = dotClass;
     }
 
@@ -810,9 +652,10 @@
 
       const configRows = [
         { key: 'examToken', value: payload[STORAGE_KEYS.EXAM_TOKEN] || 'CPNS2026' },
+        { key: 'packageStatuses', value: payload[STORAGE_KEYS.PACKAGE_STATUSES] || {} },
         { key: 'lastModified', value: Number(payload.timestamp || Date.now()) },
         { key: 'adminProfile', value: payload[STORAGE_KEYS.ADMIN_PROFILE] || {} },
-        { key: 'adminPass', value: payload[STORAGE_KEYS.ADMIN_PASS] || 'admin123' }
+        { key: 'adminPass', value: payload[STORAGE_KEYS.ADMIN_PASS] || 'media' }
       ];
 
       await Promise.all([
@@ -891,6 +734,7 @@
           date: r.date || ''
         })),
         [STORAGE_KEYS.EXAM_TOKEN]: String(cfg.examToken || 'CPNS2026'),
+        [STORAGE_KEYS.PACKAGE_STATUSES]: cfg.packageStatuses && typeof cfg.packageStatuses === 'object' ? cfg.packageStatuses : {},
         [STORAGE_KEYS.ADMIN_PROFILE]: cfg.adminProfile && typeof cfg.adminProfile === 'object' ? cfg.adminProfile : undefined,
         [STORAGE_KEYS.ADMIN_PASS]: cfg.adminPass ? String(cfg.adminPass) : undefined
       };
@@ -905,6 +749,7 @@
         [STORAGE_KEYS.ADMIN_PROFILE]: adminProfile,
         [STORAGE_KEYS.EXAM_TOKEN]: activeExamToken,
         [STORAGE_KEYS.PACKAGES]: tryoutPackages,
+        [STORAGE_KEYS.PACKAGE_STATUSES]: packageStatuses,
         [STORAGE_KEYS.QUESTIONS]: questionBank,
         [STORAGE_KEYS.HISTORY]: historyRecords
       };
@@ -943,6 +788,11 @@
           memoryCacheStore[STORAGE_KEYS.QUESTIONS] = questionBank;
           changed = true;
         }
+        if (snap[STORAGE_KEYS.PACKAGE_STATUSES] && typeof snap[STORAGE_KEYS.PACKAGE_STATUSES] === 'object') {
+          packageStatuses = snap[STORAGE_KEYS.PACKAGE_STATUSES];
+          memoryCacheStore[STORAGE_KEYS.PACKAGE_STATUSES] = packageStatuses;
+          changed = true;
+        }
         if (Array.isArray(snap[STORAGE_KEYS.PACKAGES])) {
           tryoutPackages = snap[STORAGE_KEYS.PACKAGES];
           memoryCacheStore[STORAGE_KEYS.PACKAGES] = tryoutPackages;
@@ -963,6 +813,7 @@
           STORAGE_KEYS.ADMIN_PROFILE,
           STORAGE_KEYS.EXAM_TOKEN,
           STORAGE_KEYS.PACKAGES,
+          STORAGE_KEYS.PACKAGE_STATUSES,
           STORAGE_KEYS.QUESTIONS,
           STORAGE_KEYS.HISTORY
         ];
@@ -983,6 +834,38 @@
     }
 
     window.applyStateBundleToMemory = applyDatabaseSnapshotObject;
+
+    let toastTimeout = null;
+    function showToast(message, type = 'ok') {
+      const box = document.getElementById('toastBox');
+      const icon = document.getElementById('toastIcon');
+      const msgEl = document.getElementById('toastMessage');
+      if (!box || !msgEl) return;
+      msgEl.textContent = message;
+      if (icon) {
+        icon.className = 'w-2.5 h-2.5 rounded-full shrink-0 ' + (
+          type === 'error' ? 'bg-rose-400' : type === 'warn' ? 'bg-amber-400' : 'bg-emerald-400'
+        );
+      }
+      box.classList.remove('hidden');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        box.classList.add('hidden');
+      }, 3500);
+    }
+
+    function ensureTryoutPackagesInitialized() {
+      if (!Array.isArray(questionBank)) questionBank = [];
+      if (!Array.isArray(tryoutPackages)) tryoutPackages = [];
+      if (!packageStatuses || typeof packageStatuses !== 'object') packageStatuses = {};
+    }
+
+    function scheduleCloudPush() {
+      clearTimeout(window.__cloudPushDebounce);
+      window.__cloudPushDebounce = setTimeout(() => {
+        pushDatabaseToCloud(true);
+      }, 350);
+    }
 
     async function pushDatabaseToCloud(silent = false) {
       const payload = buildFullDatabaseSnapshotObject();
@@ -1011,7 +894,7 @@
       }
 
       if (bestRemoteSnap) {
-        const applied = applyRemoteDatabaseSnapshot(bestRemoteSnap);
+        const applied = applyDatabaseSnapshotObject(bestRemoteSnap);
         if (applied) {
           updateCloudStatusIndicator(`Supabase Aktif (${registeredUsers.length} User, ${questionBank.length} Soal) ✓`, 'ok');
           if (!silent) showToast('Data terbaru berhasil dimuat dari Supabase!');
@@ -1029,75 +912,16 @@
       return false;
     }
 
-    function syncAdminInputs() {
-      const tokenEl = document.getElementById('adminExamTokenInput');
-      if (tokenEl) tokenEl.value = activeExamToken || 'CPNS2026';
-      const dName = document.getElementById('adminDisplayNameInput');
-      const dUser = document.getElementById('adminUsernameInput');
-      const dEmail = document.getElementById('adminEmailInput');
-      if (dName) dName.value = adminProfile.displayName || 'ADMIN Our Home Study';
-      if (dUser) dUser.value = adminProfile.username || 'admin';
-      if (dEmail) dEmail.value = adminProfile.email || 'admin@ourhomestudy.id';
-    }
-
     function updateHomeCounters() {
       ensureTryoutPackagesInitialized();
-      const totalQ = questionBank.length;
-      const navQ = document.getElementById('navQuestionCount');
-      const homeTotalQ = document.getElementById('homeTotalQuestionsLabel');
       const statTotalU = document.getElementById('adminStatTotalUsers');
-      const statVerU = document.getElementById('adminStatVerifiedUsers');
-      const statPromA = document.getElementById('adminStatPromotedAdmins');
-
-      if (navQ) navQ.textContent = totalQ;
-      if (homeTotalQ) homeTotalQ.textContent = totalQ;
       if (statTotalU) statTotalU.textContent = registeredUsers.length;
-      if (statVerU) statVerU.textContent = registeredUsers.filter(u => u.verified !== false).length;
-      if (statPromA) statPromA.textContent = registeredUsers.filter(u => u.isAdmin).length;
-
-      const pkgSelect = document.getElementById('examPackageSelect');
-      if (pkgSelect && pkgSelect.options.length === 0) {
-        tryoutPackages.forEach(pkg => {
-          const opt = document.createElement('option');
-          opt.value = pkg.id;
-          opt.textContent = pkg.title;
-          pkgSelect.appendChild(opt);
-        });
-      }
     }
 
     function renderAdminUsersDashboard() {
       updateHomeCounters();
       const totalBadge = document.getElementById('adminUserTotalBadge');
       if (totalBadge) totalBadge.textContent = registeredUsers.length;
-
-      const promoteSelect = document.getElementById('promoteUserSelect');
-      if (promoteSelect) {
-        promoteSelect.innerHTML = '<option value="">-- Pilih User --</option>';
-        registeredUsers.filter(u => !u.isAdmin).forEach(u => {
-          const opt = document.createElement('option');
-          opt.value = u.username;
-          opt.textContent = `${u.username}${u.fullName && u.fullName !== u.username ? ' (' + u.fullName + ')' : ''}`;
-          promoteSelect.appendChild(opt);
-        });
-      }
-
-      const badgesList = document.getElementById('promotedAdminsBadgesList');
-      if (badgesList) {
-        const admins = registeredUsers.filter(u => u.isAdmin);
-        badgesList.innerHTML = '';
-        if (!admins.length) {
-          badgesList.innerHTML = '<span class="text-xs text-slate-400">Belum ada user yang diangkat menjadi admin.</span>';
-        } else {
-          admins.forEach(a => {
-            const pill = document.createElement('span');
-            pill.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-blue-50 text-blue-800 border border-blue-200 text-xs font-semibold';
-            pill.textContent = `${a.fullName || a.username} (@${a.username})`;
-            badgesList.appendChild(pill);
-          });
-        }
-      }
-
       const container = document.getElementById('adminUsersTableContainer');
       if (!container) return;
       if (!registeredUsers.length) {
@@ -1145,20 +969,11 @@
       });
     }
 
-    function renderHistoryTable() {
-      const container = document.getElementById('historyTableContainer');
-      if (!container) return;
-      if (!historyRecords.length) {
-        container.innerHTML = '<p class="text-xs sm:text-sm text-slate-500 py-4 text-center">Belum ada riwayat skor Try Out.</p>';
-      }
-    }
-
     let activeAdminTab = 'users';
     function setAdminTab(tabName) {
       const tabMap = {
         users: { panelId: 'adminPanelUsers', btnId: 'subNavUsersBtn' },
-        tryout: { panelId: 'adminPanelTryout', btnId: 'subNavTryoutBtn' },
-        security: { panelId: 'adminPanelSecurity', btnId: 'subNavSecurityBtn' }
+        tryout: { panelId: 'adminPanelTryout', btnId: 'subNavTryoutBtn' }
       };
       if (!tabMap[tabName]) tabName = 'users';
       activeAdminTab = tabName;
@@ -1175,45 +990,23 @@
       });
     }
 
-    const ALL_VIEW_IDS = ['viewLogin', 'viewHome', 'viewExam', 'viewResult', 'viewHistory', 'viewAdminDashboard'];
+    const ALL_VIEW_IDS = ['viewLogin', 'viewAdminDashboard'];
     function showView(viewId) {
       ALL_VIEW_IDS.forEach(id => {
         const el = document.getElementById(id);
         if (el) el.classList.toggle('hidden', id !== viewId);
       });
 
-      const navMap = {
-        viewHome: 'navHomeBtn',
-        viewHistory: 'navHistoryBtn'
-      };
-      Object.entries(navMap).forEach(([vId, btnId]) => {
-        const btn = document.getElementById(btnId);
-        if (!btn) return;
-        const active = vId === viewId;
-        btn.className = active
-          ? 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-slate-800 text-white hover:bg-slate-700 transition'
-          : 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-300 hover:text-white hover:bg-slate-800 transition';
-      });
-
       if (viewId === 'viewAdminDashboard') { renderAdminUsersDashboard(); setAdminTab(activeAdminTab); }
-      if (viewId === 'viewHistory') renderHistoryTable();
     }
 
     function setLoginRoleTab(role) {
       const normalizedRole = role === 'admin' ? 'admin' : 'user';
       const roleInput = document.getElementById('loginRoleInput');
-      const userTab = document.getElementById('roleTabUserBtn');
-      const adminTab = document.getElementById('roleTabAdminBtn');
       const usernameInput = document.getElementById('loginUsernameInput');
       const submitBtn = document.getElementById('submitLoginBtn');
 
       if (roleInput) roleInput.value = normalizedRole;
-
-      const activeUserCls = 'py-2.5 px-3 rounded-xl font-bold text-xs sm:text-sm transition bg-blue-600 text-white shadow-sm flex items-center justify-center gap-2';
-      const activeAdminCls = 'py-2.5 px-3 rounded-xl font-bold text-xs sm:text-sm transition bg-blue-600 text-white shadow-sm flex items-center justify-center gap-2';
-      const inactiveTabCls = 'py-2.5 px-3 rounded-xl font-bold text-xs sm:text-sm transition text-slate-600 hover:text-slate-900 flex items-center justify-center gap-2';
-      if (userTab) userTab.className = normalizedRole === 'user' ? activeUserCls : inactiveTabCls;
-      if (adminTab) adminTab.className = normalizedRole === 'admin' ? activeAdminCls : inactiveTabCls;
 
       if (usernameInput) {
         usernameInput.placeholder = normalizedRole === 'admin'
@@ -1265,25 +1058,6 @@
       }
       if (guestNav) guestNav.classList.add('hidden');
 
-      const navHomeBtn = document.getElementById('navHomeBtn');
-      const navHistoryBtn = document.getElementById('navHistoryBtn');
-      if (navHomeBtn) navHomeBtn.classList.toggle('hidden', isAdminRole);
-      if (navHistoryBtn) navHistoryBtn.classList.toggle('hidden', isAdminRole);
-
-      const displayName = currentUser.displayName || currentUser.username;
-      const homeWelcomeEl = document.getElementById('homeWelcomeUserName');
-      if (homeWelcomeEl) {
-        homeWelcomeEl.textContent = `, ${displayName}`;
-      }
-      const examParticipantEl = document.getElementById('examParticipantLabel');
-      if (examParticipantEl) {
-        examParticipantEl.textContent = displayName;
-      }
-      const participantInput = document.getElementById('participantNameInput');
-      if (participantInput) {
-        participantInput.value = displayName;
-      }
-
       updateHomeCounters();
       if (isAdminRole) {
         renderAdminTryoutPackages();
@@ -1293,79 +1067,133 @@
       }
     }
 
+    function toggleProjectStatus(pkgId) {
+      const pkg = tryoutPackages.find(p => p.id === pkgId);
+      if (!pkg) return;
+      const nextState = !packageStatuses[pkgId];
+      if (nextState && (!Array.isArray(pkg.questions) || pkg.questions.length === 0)) {
+        showToast('Tambahkan minimal 1 soal sebelum memulai projek.', 'warn');
+        return;
+      }
+      packageStatuses[pkgId] = nextState;
+      saveToStorage(STORAGE_KEYS.PACKAGE_STATUSES, packageStatuses);
+      renderAdminTryoutPackages();
+      scheduleCloudPush();
+      showToast(nextState ? `Projek "${pkg.title}" dimulai dan dapat diakses peserta!` : `Projek "${pkg.title}" dihentikan.`);
+    }
+
     function renderAdminTryoutPackages() {
       ensureTryoutPackagesInitialized();
-      const countEl = document.getElementById('adminTryoutPackagesCount');
-      if (countEl) countEl.textContent = tryoutPackages.length;
 
-      let activePkg = tryoutPackages.find(p => p.id === selectedAdminPackageId) || tryoutPackages[0];
-      if (activePkg) selectedAdminPackageId = activePkg.id;
+      let activePkg = selectedAdminPackageId
+        ? (tryoutPackages.find(p => p.id === selectedAdminPackageId) || null)
+        : null;
+      if (!activePkg) selectedAdminPackageId = '';
+
+      const listView = document.getElementById('projectListView');
+      const detailPanel = document.getElementById('selectedProjectPanel');
+      if (activePkg) {
+        if (listView) listView.classList.add('hidden');
+        if (detailPanel) detailPanel.classList.remove('hidden');
+      } else {
+        if (listView) listView.classList.remove('hidden');
+        if (detailPanel) detailPanel.classList.add('hidden');
+      }
 
       const listEl = document.getElementById('adminTryoutPackagesList');
       if (listEl) {
         listEl.innerHTML = '';
-        tryoutPackages.forEach(pkg => {
-          const isSelected = activePkg && pkg.id === activePkg.id;
-          const card = document.createElement('button');
-          card.type = 'button';
-          card.className = isSelected
-            ? 'w-full text-left p-3.5 rounded-xl border-2 border-blue-600 bg-blue-50/70 transition space-y-1'
-            : 'w-full text-left p-3.5 rounded-xl border border-slate-200 bg-white hover:border-slate-300 transition space-y-1';
-          const qCount = Array.isArray(pkg.questions) ? pkg.questions.length : 0;
-          card.innerHTML = `
-            <div class="flex items-center justify-between gap-2">
-              <span class="font-bold text-xs sm:text-sm text-slate-900">${pkg.title}</span>
-              <span class="px-2 py-0.5 rounded-md bg-slate-900 text-amber-400 font-mono font-bold text-[10px]">${pkg.token || 'CPNS2026'}</span>
-            </div>
-            <div class="flex items-center justify-between text-[11px] text-slate-500">
-              <span>${qCount} Soal • ${pkg.durationMin || 30} Menit</span>
-              <span>PG: ${pkg.pgTwk ?? 65} / ${pkg.pgTiu ?? 80} / ${pkg.pgTkp ?? 166}</span>
-            </div>
-          `;
-          card.addEventListener('click', () => {
-            selectedAdminPackageId = pkg.id;
-            renderAdminTryoutPackages();
+        if (!tryoutPackages.length) {
+          listEl.innerHTML = '<div class="md:col-span-2 p-6 rounded-xl border border-dashed border-slate-300 text-center text-xs text-slate-500">Belum ada projek try out. Buat projek baru di atas.</div>';
+        } else {
+          tryoutPackages.forEach(pkg => {
+            const isStarted = Boolean(packageStatuses[pkg.id]);
+            const card = document.createElement('div');
+            card.className = 'p-4 rounded-xl border border-slate-200 bg-white hover:border-blue-500 hover:shadow-sm transition space-y-3 cursor-pointer';
+            card.innerHTML = `
+              <div class="flex items-start justify-between gap-2">
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  <span class="font-bold text-sm text-slate-900">${pkg.title}</span>
+                  <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${isStarted ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-100 text-slate-600'}">${isStarted ? 'AKTIF' : 'BELUM DIMULAI'}</span>
+                </div>
+                <span class="px-2.5 py-1 rounded-md bg-slate-900 text-amber-400 font-mono font-bold text-xs shrink-0">${pkg.token || '-'}</span>
+              </div>
+              <div class="flex items-center justify-between pt-2 border-t border-slate-100">
+                <span class="text-[11px] font-semibold text-blue-600">Klik untuk pengaturan &amp; soal &rarr;</span>
+                <button type="button" data-del-pkg="${pkg.id}" class="px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 font-semibold text-[11px] transition">Hapus</button>
+              </div>
+            `;
+            card.addEventListener('click', (e) => {
+              if (e.target.closest('[data-del-pkg]')) return;
+              selectedAdminPackageId = pkg.id;
+              renderAdminTryoutPackages();
+            });
+            card.querySelector('[data-del-pkg]')?.addEventListener('click', (e) => {
+              e.stopPropagation();
+              if (!confirm(`Hapus projek "${pkg.title}" beserta seluruh soalnya?`)) return;
+              tryoutPackages = tryoutPackages.filter(p => p.id !== pkg.id);
+              delete packageStatuses[pkg.id];
+              if (selectedAdminPackageId === pkg.id) selectedAdminPackageId = '';
+              saveToStorage(STORAGE_KEYS.PACKAGES, tryoutPackages);
+              saveToStorage(STORAGE_KEYS.PACKAGE_STATUSES, packageStatuses);
+              updateHomeCounters();
+              renderAdminTryoutPackages();
+              scheduleCloudPush();
+              showToast(`Projek "${pkg.title}" dihapus.`);
+            });
+            listEl.appendChild(card);
           });
-          listEl.appendChild(card);
-        });
+        }
       }
 
       if (!activePkg) return;
+
+      const isStarted = Boolean(packageStatuses[activePkg.id]);
       const pkgQuestions = Array.isArray(activePkg.questions) ? activePkg.questions : [];
       const titleEl = document.getElementById('selectedTryoutPkgTitle');
+      const titleInput = document.getElementById('selectedPkgTitleInput');
       const metaEl = document.getElementById('selectedTryoutPkgMeta');
+      const statusBadge = document.getElementById('selectedTryoutPkgStatusBadge');
+      const toggleBtn = document.getElementById('toggleSelectedPkgStartBtn');
       const tokenInput = document.getElementById('selectedPkgTokenInput');
-      const pgTwk = document.getElementById('selectedPkgPgTwkInput');
-      const pgTiu = document.getElementById('selectedPkgPgTiuInput');
-      const pgTkp = document.getElementById('selectedPkgPgTkpInput');
+      const durInput = document.getElementById('selectedPkgDurationInput');
       const qCountBadge = document.getElementById('selectedPkgQuestionCountBadge');
 
       if (titleEl) titleEl.textContent = activePkg.title;
-      if (metaEl) metaEl.textContent = `Jumlah Soal: ${pkgQuestions.length} Butir • Durasi: ${activePkg.durationMin || 30} Menit`;
+      if (titleInput) titleInput.value = activePkg.title;
+      if (metaEl) metaEl.textContent = `${pkgQuestions.length} Soal • Durasi ${activePkg.durationMin || 30} Menit`;
+      if (statusBadge) {
+        statusBadge.textContent = isStarted ? 'AKTIF (BISA DIAKSES)' : 'BELUM DIMULAI';
+        statusBadge.className = isStarted
+          ? 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800'
+          : 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-slate-600';
+      }
+      if (toggleBtn) {
+        toggleBtn.textContent = isStarted ? 'Hentikan Projek' : 'Mulai Projek';
+        toggleBtn.className = isStarted
+          ? 'px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold text-xs transition shadow-xs'
+          : 'px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs transition shadow-xs';
+      }
       if (tokenInput) tokenInput.value = activePkg.token || activeExamToken || 'CPNS2026';
-      if (pgTwk) pgTwk.value = activePkg.pgTwk ?? 65;
-      if (pgTiu) pgTiu.value = activePkg.pgTiu ?? 80;
-      if (pgTkp) pgTkp.value = activePkg.pgTkp ?? 166;
+      if (durInput) durInput.value = activePkg.durationMin || 30;
       if (qCountBadge) qCountBadge.textContent = `${pkgQuestions.length} Soal`;
 
       const qListEl = document.getElementById('selectedPkgQuestionsList');
       if (qListEl) {
         qListEl.innerHTML = '';
         if (!pkgQuestions.length) {
-          qListEl.innerHTML = '<p class="text-xs text-slate-400 py-3 text-center">Belum ada soal di paket ini. Tambahkan soal di form di atas.</p>';
+          qListEl.innerHTML = '<p class="text-xs text-slate-400 py-3 text-center">Belum ada soal di projek ini. Tambahkan soal di form di atas.</p>';
         } else {
           pkgQuestions.forEach((q, idx) => {
             const item = document.createElement('div');
-            item.className = 'p-3 rounded-xl border border-slate-200 bg-slate-50 text-xs space-y-1.5';
-            const cat = q.category || 'TWK';
-            const ptsSummary = cat === 'TKP'
-              ? `Point Opsi A-E: [${(q.tkpPoints || [5, 4, 3, 2, 1]).join(', ')}]`
-              : `Kunci: ${['A', 'B', 'C', 'D', 'E'][q.correctIndex || 0]} • Benar +${q.pointCorrect ?? 5}, Salah ${q.pointWrong ?? 0}`;
+            item.className = 'py-3 first:pt-0 last:pb-0 text-xs space-y-1.5';
+            const ptsSummary = `Kunci: ${['A', 'B', 'C', 'D', 'E'][q.correctIndex || 0]} • Benar +${q.pointCorrect ?? 5}, Salah ${q.pointWrong ?? 0}`;
             item.innerHTML = `
               <div class="flex items-center justify-between gap-2">
-                <span class="font-bold text-slate-900">${idx + 1}. [${cat}] <span class="text-blue-700 font-semibold">${ptsSummary}</span></span>
+                <span class="font-bold text-slate-900">${idx + 1}. <span class="text-blue-700 font-semibold">${ptsSummary}</span></span>
                 <button type="button" data-del-q="${idx}" class="px-2 py-0.5 rounded-md bg-rose-50 hover:bg-rose-100 text-rose-700 font-semibold text-[11px] transition">Hapus</button>
               </div>
+              ${q.image ? `<img src="${q.image}" alt="Gambar Soal" class="max-h-24 rounded-lg border border-slate-200 object-contain bg-white" />` : ''}
               <p class="text-slate-700 line-clamp-2">${q.question || q.text || ''}</p>
             `;
             item.querySelector('[data-del-q]')?.addEventListener('click', () => {
@@ -1374,25 +1202,10 @@
               updateHomeCounters();
               renderAdminTryoutPackages();
               scheduleCloudPush();
-              showToast('Soal dihapus dari paket.');
+              showToast('Soal dihapus dari projek.');
             });
             qListEl.appendChild(item);
           });
-        }
-      }
-
-      const pkgSelect = document.getElementById('examPackageSelect');
-      if (pkgSelect) {
-        const currentVal = pkgSelect.value;
-        pkgSelect.innerHTML = '';
-        tryoutPackages.forEach(pkg => {
-          const opt = document.createElement('option');
-          opt.value = pkg.id;
-          opt.textContent = pkg.title;
-          pkgSelect.appendChild(opt);
-        });
-        if (currentVal && tryoutPackages.some(p => p.id === currentVal)) {
-          pkgSelect.value = currentVal;
         }
       }
     }
@@ -1409,8 +1222,8 @@
       }
 
       if (role === 'admin') {
-        const superUsername = (adminProfile.username || 'admin').trim();
-        const superPass = adminProfile.password || adminPassword || 'admin123';
+        const superUsername = (adminProfile.username || 'media').trim();
+        const superPass = adminProfile.password || adminPassword || 'media';
 
         if (username.toLowerCase() === superUsername.toLowerCase() && password === superPass) {
           currentUser = {
@@ -1477,20 +1290,18 @@
     }
 
     function handleLogout() {
-      if (typeof activeExam !== 'undefined' && activeExam.timerInterval) {
-        clearInterval(activeExam.timerInterval);
-      }
       currentUser = null;
       saveToStorage(STORAGE_KEYS.AUTH, null);
       window.location.href = 'login.html';
     }
 
     async function initializeApp() {
-      questionBank = loadFromStorage(STORAGE_KEYS.QUESTIONS, DEFAULT_QUESTIONS);
+      questionBank = loadFromStorage(STORAGE_KEYS.QUESTIONS, []);
       tryoutPackages = loadFromStorage(STORAGE_KEYS.PACKAGES, []);
+      packageStatuses = loadFromStorage(STORAGE_KEYS.PACKAGE_STATUSES, {});
       historyRecords = loadFromStorage(STORAGE_KEYS.HISTORY, []);
       registeredUsers = loadFromStorage(STORAGE_KEYS.USERS, []);
-      adminPassword = loadFromStorage(STORAGE_KEYS.ADMIN_PASS, 'admin123');
+      adminPassword = loadFromStorage(STORAGE_KEYS.ADMIN_PASS, 'media');
       adminProfile = loadFromStorage(STORAGE_KEYS.ADMIN_PROFILE, adminProfile);
       activeExamToken = loadFromStorage(STORAGE_KEYS.EXAM_TOKEN, 'CPNS2026');
       currentUser = loadFromStorage(STORAGE_KEYS.AUTH, null);
@@ -1517,7 +1328,6 @@
       } catch (e) {}
 
       ensureTryoutPackagesInitialized();
-      syncAdminInputs();
       updateHomeCounters();
       setLoginRoleTab('admin');
       updateAuthUI();
@@ -1529,18 +1339,14 @@
       });
 
       // Event Listeners: Login & Role Switcher
-      document.getElementById('roleTabUserBtn')?.addEventListener('click', () => setLoginRoleTab('user'));
-      document.getElementById('roleTabAdminBtn')?.addEventListener('click', () => setLoginRoleTab('admin'));
 
       document.getElementById('loginForm')?.addEventListener('submit', handleLoginSubmit);
       document.getElementById('logoutBtn')?.addEventListener('click', handleLogout);
 
       // Event Listeners: Header Navigation
-      document.getElementById('navHomeBtn')?.addEventListener('click', () => showView('viewHome'));
       document.getElementById('subNavUsersBtn')?.addEventListener('click', () => setAdminTab('users'));
       document.getElementById('subNavTryoutBtn')?.addEventListener('click', () => setAdminTab('tryout'));
       document.getElementById('subNavSecurityBtn')?.addEventListener('click', () => setAdminTab('security'));
-      document.getElementById('navHistoryBtn')?.addEventListener('click', () => showView('viewHistory'));
 
       // Event Listeners: Admin Quick Switcher Bar
 
@@ -1557,10 +1363,10 @@
         e.preventDefault();
         const title = (document.getElementById('newTryoutTitleInput')?.value || '').trim();
         const token = (document.getElementById('newTryoutTokenInput')?.value || '').trim().toUpperCase();
-        const durationMin = Number(document.getElementById('newTryoutDurationInput')?.value || 30);
-        const pgTwk = Number(document.getElementById('newTryoutPgTwkInput')?.value || 65);
-        const pgTiu = Number(document.getElementById('newTryoutPgTiuInput')?.value || 80);
-        const pgTkp = Number(document.getElementById('newTryoutPgTkpInput')?.value || 166);
+        const durationMin = 30;
+        const pgTwk = 65;
+        const pgTiu = 80;
+        const pgTkp = 166;
         if (!title || !token) return;
 
         const newPkg = {
@@ -1583,18 +1389,41 @@
         showToast(`Paket "${title}" berhasil dibuat! Silakan tambahkan soal & point.`);
       });
 
+      document.getElementById('backToProjectListBtn')?.addEventListener('click', () => {
+        selectedAdminPackageId = '';
+        renderAdminTryoutPackages();
+      });
+
+      document.getElementById('deleteSelectedPkgBtn')?.addEventListener('click', () => {
+        const pkg = tryoutPackages.find(p => p.id === selectedAdminPackageId);
+        if (!pkg) return;
+        if (!confirm(`Hapus projek "${pkg.title}" beserta seluruh soalnya?`)) return;
+        tryoutPackages = tryoutPackages.filter(p => p.id !== pkg.id);
+        delete packageStatuses[pkg.id];
+        selectedAdminPackageId = '';
+        saveToStorage(STORAGE_KEYS.PACKAGES, tryoutPackages);
+        saveToStorage(STORAGE_KEYS.PACKAGE_STATUSES, packageStatuses);
+        updateHomeCounters();
+        renderAdminTryoutPackages();
+        scheduleCloudPush();
+        showToast(`Projek "${pkg.title}" dihapus.`);
+      });
+
+      document.getElementById('toggleSelectedPkgStartBtn')?.addEventListener('click', () => {
+        if (selectedAdminPackageId) toggleProjectStatus(selectedAdminPackageId);
+      });
+
       document.getElementById('updateSelectedPkgTokenForm')?.addEventListener('submit', (e) => {
         e.preventDefault();
         const pkg = tryoutPackages.find(p => p.id === selectedAdminPackageId);
         if (!pkg) return;
+        pkg.title = (document.getElementById('selectedPkgTitleInput')?.value || '').trim() || pkg.title;
         pkg.token = (document.getElementById('selectedPkgTokenInput')?.value || '').trim().toUpperCase() || pkg.token;
-        pkg.pgTwk = Number(document.getElementById('selectedPkgPgTwkInput')?.value || pkg.pgTwk);
-        pkg.pgTiu = Number(document.getElementById('selectedPkgPgTiuInput')?.value || pkg.pgTiu);
-        pkg.pgTkp = Number(document.getElementById('selectedPkgPgTkpInput')?.value || pkg.pgTkp);
+        pkg.durationMin = Math.max(1, Number(document.getElementById('selectedPkgDurationInput')?.value || pkg.durationMin || 30));
         saveToStorage(STORAGE_KEYS.PACKAGES, tryoutPackages);
         renderAdminTryoutPackages();
         scheduleCloudPush();
-        showToast(`Pengaturan paket "${pkg.title}" diperbarui.`);
+        showToast(`Pengaturan projek "${pkg.title}" diperbarui.`);
       });
 
       document.getElementById('tryoutQCategory')?.addEventListener('change', (e) => {
@@ -1603,105 +1432,79 @@
         document.getElementById('tryoutTkpPointsWrap')?.classList.toggle('hidden', !isTkp);
       });
 
+      let pendingQuestionImageDataUrl = '';
+      function clearQuestionImagePreview() {
+        pendingQuestionImageDataUrl = '';
+        const fileEl = document.getElementById('tryoutQImageFile');
+        const wrapEl = document.getElementById('tryoutQImagePreviewWrap');
+        const imgEl = document.getElementById('tryoutQImagePreview');
+        const clearBtn = document.getElementById('tryoutQImageClearBtn');
+        if (fileEl) fileEl.value = '';
+        if (imgEl) imgEl.src = '';
+        if (wrapEl) wrapEl.classList.add('hidden');
+        if (clearBtn) clearBtn.classList.add('hidden');
+      }
+
+      document.getElementById('tryoutQImageFile')?.addEventListener('change', (e) => {
+        const file = e.target.files?.[0];
+        if (!file) { clearQuestionImagePreview(); return; }
+        const reader = new FileReader();
+        reader.onload = () => {
+          pendingQuestionImageDataUrl = String(reader.result || '');
+          const wrapEl = document.getElementById('tryoutQImagePreviewWrap');
+          const imgEl = document.getElementById('tryoutQImagePreview');
+          const clearBtn = document.getElementById('tryoutQImageClearBtn');
+          if (imgEl) imgEl.src = pendingQuestionImageDataUrl;
+          if (wrapEl) wrapEl.classList.remove('hidden');
+          if (clearBtn) clearBtn.classList.remove('hidden');
+        };
+        reader.readAsDataURL(file);
+      });
+      document.getElementById('tryoutQImageClearBtn')?.addEventListener('click', clearQuestionImagePreview);
+
       document.getElementById('tryoutCreateQuestionForm')?.addEventListener('submit', (e) => {
         e.preventDefault();
         const pkg = tryoutPackages.find(p => p.id === selectedAdminPackageId) || tryoutPackages[0];
         if (!pkg) return;
         if (!Array.isArray(pkg.questions)) pkg.questions = [];
 
-        const category = document.getElementById('tryoutQCategory')?.value || 'TWK';
+        const category = 'TWK';
         const question = (document.getElementById('tryoutQText')?.value || '').trim();
         const options = [
           (document.getElementById('tryoutOptA')?.value || '').trim(),
           (document.getElementById('tryoutOptB')?.value || '').trim(),
-          (document.getElementById('tryoutOptC')?.value || '').trim(),
-          (document.getElementById('tryoutOptD')?.value || '').trim(),
-          (document.getElementById('tryoutOptE')?.value || '').trim()
+          (document.getElementById('tryoutOptC')?.value || '').trim()
         ];
         const explanation = (document.getElementById('tryoutQExplanation')?.value || '').trim();
         if (!question || options.some(o => !o)) {
-          showToast('Pertanyaan dan semua pilihan A–E wajib diisi!', 'warn');
+          showToast('Pertanyaan dan pilihan A–C wajib diisi!', 'warn');
           return;
         }
 
         const newQ = {
-          id: `${category.toLowerCase()}-${Date.now()}`,
+          id: `soal-${Date.now()}`,
           category,
           question,
           options,
-          explanation
+          explanation,
+          correctIndex: Number(document.getElementById('tryoutQCorrectIndex')?.value || 0),
+          pointCorrect: Number(document.getElementById('tryoutPointCorrect')?.value ?? 5),
+          pointWrong: Number(document.getElementById('tryoutPointWrong')?.value ?? 0)
         };
-
-        if (category === 'TKP') {
-          const tkpPoints = [
-            Number(document.getElementById('tryoutTkpPointA')?.value || 5),
-            Number(document.getElementById('tryoutTkpPointB')?.value || 4),
-            Number(document.getElementById('tryoutTkpPointC')?.value || 3),
-            Number(document.getElementById('tryoutTkpPointD')?.value || 2),
-            Number(document.getElementById('tryoutTkpPointE')?.value || 1)
-          ];
-          newQ.tkpPoints = tkpPoints;
-          newQ.correctIndex = tkpPoints.indexOf(Math.max(...tkpPoints));
-        } else {
-          newQ.correctIndex = Number(document.getElementById('tryoutQCorrectIndex')?.value || 0);
-          newQ.pointCorrect = Number(document.getElementById('tryoutPointCorrect')?.value ?? 5);
-          newQ.pointWrong = Number(document.getElementById('tryoutPointWrong')?.value ?? 0);
+        if (pendingQuestionImageDataUrl) {
+          newQ.image = pendingQuestionImageDataUrl;
         }
 
         pkg.questions.push(newQ);
-        questionBank.push(newQ);
+        if (pkg.questions !== questionBank) questionBank.push(newQ);
         saveToStorage(STORAGE_KEYS.PACKAGES, tryoutPackages);
         saveToStorage(STORAGE_KEYS.QUESTIONS, questionBank);
         updateHomeCounters();
         renderAdminTryoutPackages();
         scheduleCloudPush();
         e.target.reset();
-        document.getElementById('tryoutQCategory')?.dispatchEvent(new Event('change'));
-        showToast(`Soal ${category} berhasil ditambahkan ke "${pkg.title}"!`);
-      });
-
-      // Event Listeners: Token Ujian
-      document.getElementById('generateRandomTokenBtn')?.addEventListener('click', () => {
-        const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
-        let code = '';
-        for (let i = 0; i < 6; i++) code += chars[Math.floor(Math.random() * chars.length)];
-        const input = document.getElementById('adminExamTokenInput');
-        if (input) input.value = code;
-      });
-      document.getElementById('updateExamTokenForm')?.addEventListener('submit', (e) => {
-        e.preventDefault();
-        const val = (document.getElementById('adminExamTokenInput')?.value || '').trim().toUpperCase();
-        if (!val) return;
-        activeExamToken = val;
-        saveToStorage(STORAGE_KEYS.EXAM_TOKEN, activeExamToken);
-        scheduleCloudPush();
-        showToast(`Token Try Out berhasil diperbarui menjadi "${activeExamToken}".`);
-      });
-
-      // Event Listeners: Update Identitas Admin (1 Akun Admin)
-
-      document.getElementById('adminIdentityForm')?.addEventListener('submit', (e) => {
-        e.preventDefault();
-        const uname = (document.getElementById('adminUsernameInput')?.value || '').trim();
-        const newPass = document.getElementById('adminNewPassInput')?.value || '';
-        if (!uname) return;
-        adminProfile.username = uname;
-        if (newPass) {
-          adminProfile.password = newPass;
-          adminPassword = newPass;
-          saveToStorage(STORAGE_KEYS.ADMIN_PASS, adminPassword);
-        }
-        saveToStorage(STORAGE_KEYS.ADMIN_PROFILE, adminProfile);
-        if (currentUser && currentUser.isAdminAccount) {
-          currentUser.username = uname;
-          saveToStorage(STORAGE_KEYS.AUTH, currentUser);
-          updateAuthUI();
-        }
-        syncAdminInputs();
-        scheduleCloudPush();
-        const passField = document.getElementById('adminNewPassInput');
-        if (passField) passField.value = '';
-        showToast('Kredensial Admin berhasil disimpan.');
+        clearQuestionImagePreview();
+        showToast(`Soal berhasil ditambahkan ke "${pkg.title}"!`);
       });
 
       // Event Listeners: Admin Buat Akun Peserta Baru

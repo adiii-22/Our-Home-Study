@@ -5,28 +5,21 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Login Portal - Our Home Study | Masuk Peserta &amp; Administrator</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
-  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
+    :root {
+      --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+    }
     body {
       font-family: 'Inter', sans-serif;
     }
-    .custom-scrollbar::-webkit-scrollbar {
-      width: 6px;
-      height: 6px;
+    button {
+      transition: transform 140ms var(--ease-out), background-color 150ms ease, border-color 150ms ease, color 150ms ease;
     }
-    .custom-scrollbar::-webkit-scrollbar-track {
-      background: #f1f5f9;
-      border-radius: 9999px;
-    }
-    .custom-scrollbar::-webkit-scrollbar-thumb {
-      background: #cbd5e1;
-      border-radius: 9999px;
-    }
-    .custom-scrollbar::-webkit-scrollbar-thumb:hover {
-      background: #94a3b8;
+    button:active:not(:disabled) {
+      transform: scale(0.97);
     }
   </style>
 </head>
@@ -145,8 +138,6 @@
   </main>
 
   <script>
-    const DEFAULT_QUESTIONS = [];
-
     const STORAGE_KEYS = {
       QUESTIONS: 'cpns_cat_questions_v1',
       HISTORY: 'cpns_cat_history_v1',
@@ -162,43 +153,19 @@
     // State Aplikasi
     let questionBank = [];
     let tryoutPackages = []; // [{ id, title, token, durationMin, pgTwk, pgTiu, pgTkp, questions: [] }]
-    let selectedAdminPackageId = 'pkg-default';
-    let selectedHomePackageId = 'pkg-default';
     let historyRecords = [];
     let registeredUsers = []; // [{ username, fullName, email, phone, password, verified, isAdmin, createdAt }] // 'users' | 'history' | 'questions'
     let localLastModified = 0;
     let isApplyingRemoteState = false;
-    let adminPassword = 'admin123';
+    let adminPassword = 'media';
     let adminProfile = {
-      username: 'admin',
+      username: 'media',
       email: 'admin@ourhomestudy.id',
       displayName: 'ADMIN Our Home Study',
-      password: 'admin123'
+      password: 'media'
     };
     let activeExamToken = 'CPNS2026';
-    let adminPreviewingUser = null;
     let currentUser = null; // { username, displayName, email, phone, role: 'user' | 'admin', isAdminAccount }
-
-    let homeChartInstance = null;
-    let fullHistoryChartInstance = null;
-
-    let activeExam = {
-      packageId: 'pkg-default',
-      packageTitle: 'Try Out Utama SKD CPNS',
-      pgTwk: 15,
-      pgTiu: 15,
-      pgTkp: 18,
-      participantName: 'Calon ASN 2026',
-      categoryFilter: 'ALL',
-      questions: [],
-      currentIndex: 0,
-      answers: {},
-      doubts: {},
-      durationSeconds: 1800,
-      remainingSeconds: 1800,
-      timerInterval: null,
-      lastResult: null
-    };
 
     // Multi-Layer Persistent Storage (Embedded Snapshot + IndexedDB + localStorage + window.name + Supabase)
     const memoryCacheStore = {};
@@ -347,19 +314,9 @@
 
     // Supabase Cloud Sync
     function updateCloudStatusIndicator(text, status = 'ok') {
-      const dot = document.getElementById('cloudSyncStatusDot');
-      const badge = document.getElementById('cloudSyncStatusBadge');
-      const hDot = document.getElementById('headerCloudDot');
-      const hText = document.getElementById('headerCloudText');
-      if (badge) badge.textContent = text;
-      if (hText) {
-        hText.textContent = status === 'ok' ? 'Supabase Aktif' : status === 'sync' ? 'Menyimpan...' : 'Mode Lokal';
-      }
       const dotClass = 'w-2 h-2 rounded-full ' + (
         status === 'ok' ? 'bg-emerald-400' : status === 'sync' ? 'bg-blue-400 animate-ping' : 'bg-amber-400'
       );
-      if (dot) dot.className = dotClass;
-      if (hDot) hDot.className = dotClass;
     }
 
     window.setCloudSyncIndicator = updateCloudStatusIndicator;
@@ -458,7 +415,7 @@
         { key: 'examToken', value: payload[STORAGE_KEYS.EXAM_TOKEN] || 'CPNS2026' },
         { key: 'lastModified', value: Number(payload.timestamp || Date.now()) },
         { key: 'adminProfile', value: payload[STORAGE_KEYS.ADMIN_PROFILE] || {} },
-        { key: 'adminPass', value: payload[STORAGE_KEYS.ADMIN_PASS] || 'admin123' }
+        { key: 'adminPass', value: payload[STORAGE_KEYS.ADMIN_PASS] || 'media' }
       ];
 
       await Promise.all([
@@ -630,6 +587,32 @@
 
     window.applyStateBundleToMemory = applyDatabaseSnapshotObject;
 
+    let toastTimeout = null;
+    function showToast(message, type = 'ok') {
+      const box = document.getElementById('toastBox');
+      const icon = document.getElementById('toastIcon');
+      const msgEl = document.getElementById('toastMessage');
+      if (!box || !msgEl) return;
+      msgEl.textContent = message;
+      if (icon) {
+        icon.className = 'w-2.5 h-2.5 rounded-full shrink-0 ' + (
+          type === 'error' ? 'bg-rose-400' : type === 'warn' ? 'bg-amber-400' : 'bg-emerald-400'
+        );
+      }
+      box.classList.remove('hidden');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        box.classList.add('hidden');
+      }, 3500);
+    }
+
+    function scheduleCloudPush() {
+      clearTimeout(window.__cloudPushDebounce);
+      window.__cloudPushDebounce = setTimeout(() => {
+        pushDatabaseToCloud(true);
+      }, 350);
+    }
+
     async function pushDatabaseToCloud(silent = false) {
       const payload = buildFullDatabaseSnapshotObject();
       updateCloudStatusIndicator('Menyimpan ke Supabase...', 'sync');
@@ -657,7 +640,7 @@
       }
 
       if (bestRemoteSnap) {
-        const applied = applyRemoteDatabaseSnapshot(bestRemoteSnap);
+        const applied = applyDatabaseSnapshotObject(bestRemoteSnap);
         if (applied) {
           updateCloudStatusIndicator(`Supabase Aktif (${registeredUsers.length} User, ${questionBank.length} Soal) ✓`, 'ok');
           if (!silent) showToast('Data terbaru berhasil dimuat dari Supabase!');
@@ -714,8 +697,8 @@
       }
 
       if (role === 'admin') {
-        const adminUsername = (adminProfile.username || 'admin').trim();
-        const adminPass = adminProfile.password || adminPassword || 'admin123';
+        const adminUsername = (adminProfile.username || 'media').trim();
+        const adminPass = adminProfile.password || adminPassword || 'media';
         if (username.toLowerCase() === adminUsername.toLowerCase() && password === adminPass) {
           currentUser = {
             username: adminUsername,
@@ -757,7 +740,7 @@
 
     async function initializeLoginPortal() {
       registeredUsers = loadFromStorage(STORAGE_KEYS.USERS, []);
-      adminPassword = loadFromStorage(STORAGE_KEYS.ADMIN_PASS, 'admin123');
+      adminPassword = loadFromStorage(STORAGE_KEYS.ADMIN_PASS, 'media');
       adminProfile = loadFromStorage(STORAGE_KEYS.ADMIN_PROFILE, adminProfile);
 
       try {
@@ -768,7 +751,7 @@
         }
       } catch (e) {}
 
-      pullDatabaseFromCloud(true);
+      await pullDatabaseFromCloud(true);
 
       setLoginRoleTab('user');
       document.getElementById('roleTabUserBtn')?.addEventListener('click', () => setLoginRoleTab('user'));
