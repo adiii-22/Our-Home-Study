@@ -58,14 +58,6 @@
         </div>
       </div>
 
-      <nav id="mainHeaderNav" class="hidden items-center gap-1.5 sm:gap-2 flex-wrap justify-end">
-        <div class="flex items-center gap-2">
-          <span id="headerCloudBadge" class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30" title="Status Koneksi Database Supabase">
-            <span id="headerCloudDot" class="w-2 h-2 rounded-full bg-emerald-400"></span>
-            <span id="headerCloudText">Supabase Aktif</span>
-          </span>
-        </div>
-      </nav>
       <div id="guestHeaderNav" class="flex items-center gap-2"></div>
       <button id="logoutBtn" type="button" class="hidden px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-rose-500/20 text-rose-300 hover:bg-rose-500/30 border border-rose-500/30 transition shrink-0 ml-auto">
         Keluar
@@ -223,11 +215,19 @@
             <h3 class="text-base font-bold text-amber-400">Buat Try Out</h3>
 
             <form id="createTryoutPackageForm" class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-end">
-              <div class="sm:col-span-6">
+              <div class="sm:col-span-4">
                 <label for="newTryoutTitleInput" class="block text-xs font-semibold text-slate-300 mb-1.5">Nama Projek</label>
                 <input id="newTryoutTitleInput" type="text" required placeholder="Contoh: Try Out Batch 1" class="w-full h-10 px-3.5 rounded-xl bg-slate-800 border border-slate-600 text-white text-sm focus:outline-none focus:ring-2 focus:ring-amber-400" />
               </div>
-              <div class="sm:col-span-4">
+              <div class="sm:col-span-3">
+                <label for="newTryoutCategoryInput" class="block text-xs font-semibold text-slate-300 mb-1.5">Kategori</label>
+                <select id="newTryoutCategoryInput" required class="w-full h-10 px-3 rounded-xl bg-slate-800 border border-slate-600 text-white text-xs sm:text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-amber-400">
+                  <option value="TWK">TWK (Tes Wawasan Kebangsaan)</option>
+                  <option value="TIU">TIU (Tes Intelegensia Umum)</option>
+                  <option value="TKP">TKP (Tes Karakteristik Pribadi)</option>
+                </select>
+              </div>
+              <div class="sm:col-span-3">
                 <label for="newTryoutTokenInput" class="block text-xs font-semibold text-amber-300 mb-1.5">Token Akses</label>
                 <div class="flex gap-1.5">
                   <input id="newTryoutTokenInput" type="text" required placeholder="TOKEN1" class="w-full h-10 px-3 rounded-xl bg-slate-800 border border-amber-400/50 text-amber-300 font-mono font-bold text-sm uppercase tracking-wider focus:outline-none" />
@@ -275,17 +275,25 @@
               </div>
 
               <form id="updateSelectedPkgTokenForm" class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-end">
-                <div class="sm:col-span-5">
+                <div class="sm:col-span-4">
                   <label for="selectedPkgTitleInput" class="block text-xs font-semibold text-slate-700 mb-1.5">Nama Projek</label>
                   <input id="selectedPkgTitleInput" type="text" required class="w-full h-10 px-3.5 rounded-xl border border-slate-300 font-semibold text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500" />
                 </div>
                 <div class="sm:col-span-3">
-                  <label for="selectedPkgTokenInput" class="block text-xs font-semibold text-amber-800 mb-1.5">Token Akses</label>
-                  <input id="selectedPkgTokenInput" type="text" required class="w-full h-10 px-3.5 rounded-xl border-2 border-amber-400 bg-amber-50 font-mono font-extrabold text-sm uppercase text-slate-900 focus:outline-none" />
+                  <label for="selectedPkgCategoryInput" class="block text-xs font-semibold text-slate-500 mb-1.5">Kategori (Terkunci)</label>
+                  <select id="selectedPkgCategoryInput" disabled class="w-full h-10 px-3 rounded-xl border border-slate-200 text-xs font-semibold bg-slate-100 text-slate-600 cursor-not-allowed">
+                    <option value="TWK">TWK (Tes Wawasan Kebangsaan)</option>
+                    <option value="TIU">TIU (Tes Intelegensia Umum)</option>
+                    <option value="TKP">TKP (Tes Karakteristik Pribadi)</option>
+                  </select>
                 </div>
                 <div class="sm:col-span-2">
-                  <label for="selectedPkgDurationInput" class="block text-xs font-semibold text-slate-700 mb-1.5">Durasi (Menit)</label>
-                  <input id="selectedPkgDurationInput" type="number" min="1" max="300" required class="w-full h-10 px-3.5 rounded-xl border border-slate-300 font-bold text-sm text-slate-900 tabular-nums focus:outline-none focus:ring-2 focus:ring-blue-500" />
+                  <label for="selectedPkgTokenInput" class="block text-xs font-semibold text-amber-800 mb-1.5">Token Akses</label>
+                  <input id="selectedPkgTokenInput" type="text" required class="w-full h-10 px-3 rounded-xl border-2 border-amber-400 bg-amber-50 font-mono font-extrabold text-sm uppercase text-slate-900 focus:outline-none" />
+                </div>
+                <div class="sm:col-span-1">
+                  <label for="selectedPkgDurationInput" class="block text-xs font-semibold text-slate-700 mb-1.5">Menit</label>
+                  <input id="selectedPkgDurationInput" type="number" min="1" max="300" required class="w-full h-10 px-2.5 rounded-xl border border-slate-300 font-bold text-sm text-slate-900 text-center tabular-nums focus:outline-none focus:ring-2 focus:ring-blue-500" />
                 </div>
                 <div class="sm:col-span-2">
                   <button type="submit" class="w-full h-10 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs sm:text-sm">
@@ -293,6 +301,29 @@
                   </button>
                 </div>
               </form>
+            </div>
+
+            <!-- Passing Grade -->
+            <div class="bg-white p-5 sm:p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+              <h4 class="font-bold text-base text-slate-900 border-b border-slate-100 pb-3">Passing Grade (Nilai Minimum Kelulusan)</h4>
+              <form id="updatePkgPassingGradeForm" class="flex items-end gap-3 flex-wrap">
+                <div class="w-40">
+                  <label for="selectedPkgPassingGrade" class="block text-xs font-semibold text-slate-700 mb-1.5">Nilai Minimum</label>
+                  <input id="selectedPkgPassingGrade" type="number" min="0" max="1000" required class="w-full h-10 px-3 rounded-xl border border-slate-300 font-bold text-sm text-center tabular-nums focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+                </div>
+                <button type="submit" class="h-10 px-5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs sm:text-sm shadow-xs">
+                  Simpan
+                </button>
+              </form>
+            </div>
+
+            <!-- Hasil Try Out Projek Ini -->
+            <div class="bg-white p-5 sm:p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+              <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                <h4 class="font-bold text-base text-slate-900">Hasil Try Out Peserta</h4>
+                <span id="selectedPkgResultCountBadge" class="text-xs font-bold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-lg tabular-nums">0 Peserta</span>
+              </div>
+              <div id="selectedPkgResultsContainer" class="overflow-x-auto"></div>
             </div>
 
             <!-- Grid 2 Kolom: Tambah Soal (Kiri) & Daftar Soal (Kanan) -->
@@ -363,7 +394,7 @@
             </div>
           </div>
       </div>
-    </section>
+</section>
 
   </main>
 
@@ -378,6 +409,7 @@
       EXAM_TOKEN: 'cpns_cat_exam_token_v1',
       PACKAGES: 'cpns_cat_tryout_packages_v1',
       PACKAGE_STATUSES: 'cpns_cat_pkg_statuses_v1',
+      PACKAGE_CATEGORIES: 'cpns_cat_pkg_categories_v1',
       LAST_MODIFIED: 'cpns_cat_last_modified_v1'
     };
 
@@ -385,6 +417,7 @@
     let questionBank = [];
     let tryoutPackages = []; // [{ id, title, token, durationMin, pgTwk, pgTiu, pgTkp, questions: [] }]
     let packageStatuses = {}; // { [pkgId]: boolean }
+    let packageCategories = {}; // { [pkgId]: 'TWK' | 'TIU' | 'TKP' }
     let selectedAdminPackageId = '';
     let historyRecords = [];
     let registeredUsers = []; // [{ username, fullName, email, phone, password, verified, isAdmin, createdAt }] // 'users' | 'history' | 'questions'
@@ -653,6 +686,7 @@
       const configRows = [
         { key: 'examToken', value: payload[STORAGE_KEYS.EXAM_TOKEN] || 'CPNS2026' },
         { key: 'packageStatuses', value: payload[STORAGE_KEYS.PACKAGE_STATUSES] || {} },
+        { key: 'packageCategories', value: payload[STORAGE_KEYS.PACKAGE_CATEGORIES] || {} },
         { key: 'lastModified', value: Number(payload.timestamp || Date.now()) },
         { key: 'adminProfile', value: payload[STORAGE_KEYS.ADMIN_PROFILE] || {} },
         { key: 'adminPass', value: payload[STORAGE_KEYS.ADMIN_PASS] || 'media' }
@@ -735,6 +769,7 @@
         })),
         [STORAGE_KEYS.EXAM_TOKEN]: String(cfg.examToken || 'CPNS2026'),
         [STORAGE_KEYS.PACKAGE_STATUSES]: cfg.packageStatuses && typeof cfg.packageStatuses === 'object' ? cfg.packageStatuses : {},
+        [STORAGE_KEYS.PACKAGE_CATEGORIES]: cfg.packageCategories && typeof cfg.packageCategories === 'object' ? cfg.packageCategories : {},
         [STORAGE_KEYS.ADMIN_PROFILE]: cfg.adminProfile && typeof cfg.adminProfile === 'object' ? cfg.adminProfile : undefined,
         [STORAGE_KEYS.ADMIN_PASS]: cfg.adminPass ? String(cfg.adminPass) : undefined
       };
@@ -750,6 +785,7 @@
         [STORAGE_KEYS.EXAM_TOKEN]: activeExamToken,
         [STORAGE_KEYS.PACKAGES]: tryoutPackages,
         [STORAGE_KEYS.PACKAGE_STATUSES]: packageStatuses,
+        [STORAGE_KEYS.PACKAGE_CATEGORIES]: packageCategories,
         [STORAGE_KEYS.QUESTIONS]: questionBank,
         [STORAGE_KEYS.HISTORY]: historyRecords
       };
@@ -788,6 +824,11 @@
           memoryCacheStore[STORAGE_KEYS.QUESTIONS] = questionBank;
           changed = true;
         }
+        if (snap[STORAGE_KEYS.PACKAGE_CATEGORIES] && typeof snap[STORAGE_KEYS.PACKAGE_CATEGORIES] === 'object') {
+          packageCategories = snap[STORAGE_KEYS.PACKAGE_CATEGORIES];
+          memoryCacheStore[STORAGE_KEYS.PACKAGE_CATEGORIES] = packageCategories;
+          changed = true;
+        }
         if (snap[STORAGE_KEYS.PACKAGE_STATUSES] && typeof snap[STORAGE_KEYS.PACKAGE_STATUSES] === 'object') {
           packageStatuses = snap[STORAGE_KEYS.PACKAGE_STATUSES];
           memoryCacheStore[STORAGE_KEYS.PACKAGE_STATUSES] = packageStatuses;
@@ -814,6 +855,7 @@
           STORAGE_KEYS.EXAM_TOKEN,
           STORAGE_KEYS.PACKAGES,
           STORAGE_KEYS.PACKAGE_STATUSES,
+          STORAGE_KEYS.PACKAGE_CATEGORIES,
           STORAGE_KEYS.QUESTIONS,
           STORAGE_KEYS.HISTORY
         ];
@@ -858,6 +900,7 @@
       if (!Array.isArray(questionBank)) questionBank = [];
       if (!Array.isArray(tryoutPackages)) tryoutPackages = [];
       if (!packageStatuses || typeof packageStatuses !== 'object') packageStatuses = {};
+      if (!packageCategories || typeof packageCategories !== 'object') packageCategories = {};
     }
 
     function scheduleCloudPush() {
@@ -1000,6 +1043,75 @@
       if (viewId === 'viewAdminDashboard') { renderAdminUsersDashboard(); setAdminTab(activeAdminTab); }
     }
 
+    function renderAdminHistoryTable() {
+      const filterEl = document.getElementById('adminHistoryPackageFilter');
+      const container = document.getElementById('adminHistoryTableContainer');
+      if (filterEl) {
+        const prev = filterEl.value || 'ALL';
+        const titles = [...new Set(historyRecords.map(h => h.packageTitle).filter(Boolean))];
+        filterEl.innerHTML = '<option value="ALL">Semua Projek</option>';
+        titles.forEach(t => {
+          const opt = document.createElement('option');
+          opt.value = t;
+          opt.textContent = t;
+          filterEl.appendChild(opt);
+        });
+        filterEl.value = titles.includes(prev) ? prev : 'ALL';
+      }
+      if (!container) return;
+
+      const selectedTitle = filterEl?.value || 'ALL';
+      const list = (selectedTitle === 'ALL'
+        ? historyRecords
+        : historyRecords.filter(h => h.packageTitle === selectedTitle)
+      ).slice().reverse();
+
+      if (!list.length) {
+        container.innerHTML = '<p class="text-xs sm:text-sm text-slate-500 py-6 text-center">Belum ada hasil Try Out peserta.</p>';
+        return;
+      }
+
+      container.innerHTML = `
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="border-b border-slate-200 text-[11px] uppercase text-slate-500 bg-slate-50">
+              <th class="py-2.5 px-3">No</th>
+              <th class="py-2.5 px-3">Peserta</th>
+              <th class="py-2.5 px-3">Projek Try Out</th>
+              <th class="py-2.5 px-3">Tanggal</th>
+              <th class="py-2.5 px-3 text-right">Skor</th>
+              <th class="py-2.5 px-3 text-right">Aksi</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-100 text-xs">
+            ${list.map((h, i) => `
+              <tr>
+                <td class="py-2.5 px-3 font-semibold text-slate-500 tabular-nums">${i + 1}</td>
+                <td class="py-2.5 px-3 font-bold text-slate-900">${h.participantName || h.username || '-'}</td>
+                <td class="py-2.5 px-3 text-slate-700">${h.packageTitle || '-'}</td>
+                <td class="py-2.5 px-3 text-slate-500">${h.date ? new Date(h.date).toLocaleString('id-ID') : '-'}</td>
+                <td class="py-2.5 px-3 text-right font-extrabold text-slate-900 tabular-nums">${h.totalScore ?? 0}</td>
+                <td class="py-2.5 px-3 text-right">
+                  <button type="button" data-del-hist="${h.id}" class="px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 font-semibold text-[11px]">Hapus</button>
+                </td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      `;
+
+      container.querySelectorAll('[data-del-hist]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const hid = btn.getAttribute('data-del-hist');
+          historyRecords = historyRecords.filter(h => String(h.id) !== String(hid));
+          saveToStorage(STORAGE_KEYS.HISTORY, historyRecords);
+          renderAdminHistoryTable();
+          scheduleCloudPush();
+          showToast('Hasil Try Out dihapus.');
+        });
+      });
+    }
+
     function setLoginRoleTab(role) {
       const normalizedRole = role === 'admin' ? 'admin' : 'user';
       const roleInput = document.getElementById('loginRoleInput');
@@ -1082,6 +1194,61 @@
       showToast(nextState ? `Projek "${pkg.title}" dimulai dan dapat diakses peserta!` : `Projek "${pkg.title}" dihentikan.`);
     }
 
+    function renderProjectResults(pkg) {
+      const container = document.getElementById('selectedPkgResultsContainer');
+      const badge = document.getElementById('selectedPkgResultCountBadge');
+      if (!container) return;
+
+      const pkgResults = historyRecords.filter(h =>
+        (h.packageId && h.packageId === pkg.id) || (h.packageTitle && h.packageTitle === pkg.title)
+      );
+
+      if (badge) badge.textContent = `${pkgResults.length} Peserta`;
+
+      if (!pkgResults.length) {
+        container.innerHTML = '<p class="text-xs text-slate-400 py-4 text-center">Belum ada peserta yang mengerjakan projek ini.</p>';
+        return;
+      }
+
+      const pgTwk = Number(pkg.pgTwk || 65);
+      const pgTiu = Number(pkg.pgTiu || 80);
+      const pgTkp = Number(pkg.pgTkp || 166);
+      const totalPG = pgTwk + pgTiu + pgTkp;
+
+      const rows = pkgResults.slice().reverse().map((h, i) => {
+        const score = Number(h.totalScore || 0);
+        const isPass = score >= totalPG;
+        const gradeBadge = isPass
+          ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800">LOLOS</span>'
+          : '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-100 text-rose-700">TIDAK LOLOS</span>';
+        return `
+          <tr class="border-b border-slate-100 hover:bg-slate-50 text-xs">
+            <td class="py-2.5 px-3 font-semibold text-slate-500 tabular-nums">${i + 1}</td>
+            <td class="py-2.5 px-3 font-bold text-slate-900">${h.participantName || h.username || '-'}</td>
+            <td class="py-2.5 px-3 text-slate-500">${h.date ? new Date(h.date).toLocaleString('id-ID') : '-'}</td>
+            <td class="py-2.5 px-3 text-right font-extrabold text-slate-900 tabular-nums">${score}</td>
+            <td class="py-2.5 px-3 text-center">${gradeBadge}</td>
+          </tr>
+        `;
+      }).join('');
+
+      container.innerHTML = `
+        <div class="text-xs text-slate-500 mb-3 font-medium">Passing Grade: TWK ${pgTwk} + TIU ${pgTiu} + TKP ${pgTkp} = <strong class="text-slate-900">${totalPG}</strong></div>
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="border-b border-slate-200 text-[11px] uppercase tracking-wider text-slate-500 bg-slate-50">
+              <th class="py-2.5 px-3">No</th>
+              <th class="py-2.5 px-3">Peserta</th>
+              <th class="py-2.5 px-3">Tanggal</th>
+              <th class="py-2.5 px-3 text-right">Skor</th>
+              <th class="py-2.5 px-3 text-center">Status</th>
+            </tr>
+          </thead>
+          <tbody>${rows}</tbody>
+        </table>
+      `;
+    }
+
     function renderAdminTryoutPackages() {
       ensureTryoutPackagesInitialized();
 
@@ -1106,14 +1273,17 @@
         if (!tryoutPackages.length) {
           listEl.innerHTML = '<div class="md:col-span-2 p-6 rounded-xl border border-dashed border-slate-300 text-center text-xs text-slate-500">Belum ada projek try out. Buat projek baru di atas.</div>';
         } else {
+          const catLabels = { TWK: 'TWK', TIU: 'TIU', TKP: 'TKP' };
           tryoutPackages.forEach(pkg => {
             const isStarted = Boolean(packageStatuses[pkg.id]);
+            const cat = packageCategories[pkg.id] || pkg.category || 'TWK';
             const card = document.createElement('div');
             card.className = 'p-4 rounded-xl border border-slate-200 bg-white hover:border-blue-500 hover:shadow-sm transition space-y-3 cursor-pointer';
             card.innerHTML = `
               <div class="flex items-start justify-between gap-2">
                 <div class="flex items-center gap-1.5 flex-wrap">
                   <span class="font-bold text-sm text-slate-900">${pkg.title}</span>
+                  <span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-indigo-50 text-indigo-700 border border-indigo-200">${catLabels[cat] || cat}</span>
                   <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${isStarted ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-100 text-slate-600'}">${isStarted ? 'AKTIF' : 'BELUM DIMULAI'}</span>
                 </div>
                 <span class="px-2.5 py-1 rounded-md bg-slate-900 text-amber-400 font-mono font-bold text-xs shrink-0">${pkg.token || '-'}</span>
@@ -1133,9 +1303,11 @@
               if (!confirm(`Hapus projek "${pkg.title}" beserta seluruh soalnya?`)) return;
               tryoutPackages = tryoutPackages.filter(p => p.id !== pkg.id);
               delete packageStatuses[pkg.id];
+              delete packageCategories[pkg.id];
               if (selectedAdminPackageId === pkg.id) selectedAdminPackageId = '';
               saveToStorage(STORAGE_KEYS.PACKAGES, tryoutPackages);
               saveToStorage(STORAGE_KEYS.PACKAGE_STATUSES, packageStatuses);
+              saveToStorage(STORAGE_KEYS.PACKAGE_CATEGORIES, packageCategories);
               updateHomeCounters();
               renderAdminTryoutPackages();
               scheduleCloudPush();
@@ -1150,8 +1322,10 @@
 
       const isStarted = Boolean(packageStatuses[activePkg.id]);
       const pkgQuestions = Array.isArray(activePkg.questions) ? activePkg.questions : [];
+      const pkgCat = packageCategories[activePkg.id] || activePkg.category || 'TWK';
       const titleEl = document.getElementById('selectedTryoutPkgTitle');
       const titleInput = document.getElementById('selectedPkgTitleInput');
+      const catInput = document.getElementById('selectedPkgCategoryInput');
       const metaEl = document.getElementById('selectedTryoutPkgMeta');
       const statusBadge = document.getElementById('selectedTryoutPkgStatusBadge');
       const toggleBtn = document.getElementById('toggleSelectedPkgStartBtn');
@@ -1161,7 +1335,8 @@
 
       if (titleEl) titleEl.textContent = activePkg.title;
       if (titleInput) titleInput.value = activePkg.title;
-      if (metaEl) metaEl.textContent = `${pkgQuestions.length} Soal • Durasi ${activePkg.durationMin || 30} Menit`;
+      if (catInput) catInput.value = pkgCat;
+      if (metaEl) metaEl.textContent = `Kategori: ${pkgCat} • ${pkgQuestions.length} Soal • Durasi ${activePkg.durationMin || 30} Menit`;
       if (statusBadge) {
         statusBadge.textContent = isStarted ? 'AKTIF (BISA DIAKSES)' : 'BELUM DIMULAI';
         statusBadge.className = isStarted
@@ -1177,6 +1352,13 @@
       if (tokenInput) tokenInput.value = activePkg.token || activeExamToken || 'CPNS2026';
       if (durInput) durInput.value = activePkg.durationMin || 30;
       if (qCountBadge) qCountBadge.textContent = `${pkgQuestions.length} Soal`;
+
+      // Passing Grade field
+      const pgInput = document.getElementById('selectedPkgPassingGrade');
+      if (pgInput) pgInput.value = activePkg.passingGrade ?? 311;
+
+      // Render Hasil Try Out for this project
+      renderProjectResults(activePkg);
 
       const qListEl = document.getElementById('selectedPkgQuestionsList');
       if (qListEl) {
@@ -1299,6 +1481,7 @@
       questionBank = loadFromStorage(STORAGE_KEYS.QUESTIONS, []);
       tryoutPackages = loadFromStorage(STORAGE_KEYS.PACKAGES, []);
       packageStatuses = loadFromStorage(STORAGE_KEYS.PACKAGE_STATUSES, {});
+      packageCategories = loadFromStorage(STORAGE_KEYS.PACKAGE_CATEGORIES, {});
       historyRecords = loadFromStorage(STORAGE_KEYS.HISTORY, []);
       registeredUsers = loadFromStorage(STORAGE_KEYS.USERS, []);
       adminPassword = loadFromStorage(STORAGE_KEYS.ADMIN_PASS, 'media');
@@ -1335,6 +1518,7 @@
       pullDatabaseFromCloud(true).then((pulled) => {
         if (pulled) {
           renderAdminUsersDashboard();
+          renderAdminHistoryTable();
         }
       });
 
@@ -1362,6 +1546,7 @@
       document.getElementById('createTryoutPackageForm')?.addEventListener('submit', (e) => {
         e.preventDefault();
         const title = (document.getElementById('newTryoutTitleInput')?.value || '').trim();
+        const category = document.getElementById('newTryoutCategoryInput')?.value || 'TWK';
         const token = (document.getElementById('newTryoutTokenInput')?.value || '').trim().toUpperCase();
         const durationMin = 30;
         const pgTwk = 65;
@@ -1372,6 +1557,7 @@
         const newPkg = {
           id: 'pkg-' + Date.now(),
           title,
+          category,
           token,
           durationMin,
           pgTwk,
@@ -1380,8 +1566,10 @@
           questions: []
         };
         tryoutPackages.push(newPkg);
+        packageCategories[newPkg.id] = category;
         selectedAdminPackageId = newPkg.id;
         saveToStorage(STORAGE_KEYS.PACKAGES, tryoutPackages);
+        saveToStorage(STORAGE_KEYS.PACKAGE_CATEGORIES, packageCategories);
         updateHomeCounters();
         renderAdminTryoutPackages();
         scheduleCloudPush();
@@ -1400,9 +1588,11 @@
         if (!confirm(`Hapus projek "${pkg.title}" beserta seluruh soalnya?`)) return;
         tryoutPackages = tryoutPackages.filter(p => p.id !== pkg.id);
         delete packageStatuses[pkg.id];
+        delete packageCategories[pkg.id];
         selectedAdminPackageId = '';
         saveToStorage(STORAGE_KEYS.PACKAGES, tryoutPackages);
         saveToStorage(STORAGE_KEYS.PACKAGE_STATUSES, packageStatuses);
+        saveToStorage(STORAGE_KEYS.PACKAGE_CATEGORIES, packageCategories);
         updateHomeCounters();
         renderAdminTryoutPackages();
         scheduleCloudPush();
@@ -1424,6 +1614,20 @@
         renderAdminTryoutPackages();
         scheduleCloudPush();
         showToast(`Pengaturan projek "${pkg.title}" diperbarui.`);
+      });
+
+      // Passing Grade Form
+      document.getElementById('updatePkgPassingGradeForm')?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const pkg = tryoutPackages.find(p => p.id === selectedAdminPackageId);
+        if (!pkg) return;
+        pkg.pgTwk = Math.max(0, Number(document.getElementById('selectedPkgPgTwk')?.value || 65));
+        pkg.pgTiu = Math.max(0, Number(document.getElementById('selectedPkgPgTiu')?.value || 80));
+        pkg.pgTkp = Math.max(0, Number(document.getElementById('selectedPkgPgTkp')?.value || 166));
+        saveToStorage(STORAGE_KEYS.PACKAGES, tryoutPackages);
+        renderAdminTryoutPackages();
+        scheduleCloudPush();
+        showToast(`Passing Grade projek "${pkg.title}" diperbarui: TWK ${pkg.pgTwk}, TIU ${pkg.pgTiu}, TKP ${pkg.pgTkp}.`);
       });
 
       document.getElementById('tryoutQCategory')?.addEventListener('change', (e) => {
@@ -1468,7 +1672,7 @@
         if (!pkg) return;
         if (!Array.isArray(pkg.questions)) pkg.questions = [];
 
-        const category = 'TWK';
+        const category = packageCategories[pkg.id] || pkg.category || 'TWK';
         const question = (document.getElementById('tryoutQText')?.value || '').trim();
         const options = [
           (document.getElementById('tryoutOptA')?.value || '').trim(),
