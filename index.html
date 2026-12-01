@@ -606,7 +606,7 @@
                     <option value="TKP">TKP</option>
                   </select>
                 </div>
-                <div>
+                <div class="tryout-non-tkp-field">
                   <label for="tryoutQCorrectIndex" class="block text-xs font-semibold text-slate-700 mb-1.5">Kunci</label>
                   <select id="tryoutQCorrectIndex" class="w-full h-10 px-3 border border-slate-200 bg-slate-50/70 text-sm font-bold text-slate-900 focus:bg-white focus:outline-none focus:border-slate-900">
                     <option value="0">A</option>
@@ -616,11 +616,11 @@
                     <option value="4">E</option>
                   </select>
                 </div>
-                <div>
+                <div class="tryout-non-tkp-field">
                   <label for="tryoutPointCorrect" class="block text-xs font-semibold text-emerald-700 mb-1.5">Point Benar</label>
                   <input id="tryoutPointCorrect" type="number" min="0" max="100" value="5" required class="w-full h-10 px-3 border border-slate-200 bg-slate-50/70 text-sm font-bold text-center tabular-nums focus:bg-white focus:outline-none focus:border-slate-900" />
                 </div>
-                <div>
+                <div class="tryout-non-tkp-field">
                   <label for="tryoutPointWrong" class="block text-xs font-semibold text-rose-700 mb-1.5">Point Salah</label>
                   <input id="tryoutPointWrong" type="number" min="-50" max="100" value="0" required class="w-full h-10 px-3 border border-slate-200 bg-slate-50/70 text-sm font-bold text-center tabular-nums focus:bg-white focus:outline-none focus:border-slate-900" />
                 </div>
@@ -642,11 +642,15 @@
                 <textarea id="tryoutQText" rows="3" required placeholder="Tuliskan pertanyaan soal..." class="w-full px-3.5 py-2.5 border border-slate-200 bg-slate-50/70 text-sm text-slate-900 placeholder:text-slate-400 transition focus:bg-white focus:outline-none focus:border-slate-900 focus:ring-4 focus:ring-slate-900/5"></textarea>
               </div>
 
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <div class="grid grid-cols-1 gap-2.5">
                 <div class="space-y-1.5">
                   <div class="flex items-center border border-slate-200 bg-slate-50/70 focus-within:bg-white focus-within:border-slate-900">
                     <span class="w-10 h-10 bg-slate-100 border-r border-slate-200 text-xs font-bold text-slate-700 flex items-center justify-center shrink-0">A</span>
                     <input id="tryoutOptA" type="text" placeholder="Pilihan A" class="w-full h-10 px-3 bg-transparent text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none" />
+                    <div class="tryout-tkp-pt-wrap hidden flex items-center border-l border-slate-200 bg-amber-50/70 px-1.5 h-10 shrink-0" title="Poin Pilihan A">
+                      <span class="text-[10px] font-bold text-amber-800 mr-1">Poin</span>
+                      <input id="tryoutTkpPoint0" type="number" min="0" max="10" value="5" class="w-11 h-7 px-1 border border-amber-300 bg-white text-xs font-bold text-center text-slate-900 tabular-nums focus:outline-none" />
+                    </div>
                     <label title="Upload Foto Pilihan A" class="h-10 px-2.5 border-l border-slate-200 bg-slate-100 hover:bg-slate-200 text-[11px] font-semibold text-slate-700 flex items-center cursor-pointer shrink-0 transition">+ Foto<input type="file" accept="image/*" data-create-opt-img="0" class="hidden" /></label>
                   </div>
                   <div id="tryoutOptImgWrap0" class="hidden"></div>
@@ -655,6 +659,10 @@
                   <div class="flex items-center border border-slate-200 bg-slate-50/70 focus-within:bg-white focus-within:border-slate-900">
                     <span class="w-10 h-10 bg-slate-100 border-r border-slate-200 text-xs font-bold text-slate-700 flex items-center justify-center shrink-0">B</span>
                     <input id="tryoutOptB" type="text" placeholder="Pilihan B" class="w-full h-10 px-3 bg-transparent text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none" />
+                    <div class="tryout-tkp-pt-wrap hidden flex items-center border-l border-slate-200 bg-amber-50/70 px-1.5 h-10 shrink-0" title="Poin Pilihan B">
+                      <span class="text-[10px] font-bold text-amber-800 mr-1">Poin</span>
+                      <input id="tryoutTkpPoint1" type="number" min="0" max="10" value="4" class="w-11 h-7 px-1 border border-amber-300 bg-white text-xs font-bold text-center text-slate-900 tabular-nums focus:outline-none" />
+                    </div>
                     <label title="Upload Foto Pilihan B" class="h-10 px-2.5 border-l border-slate-200 bg-slate-100 hover:bg-slate-200 text-[11px] font-semibold text-slate-700 flex items-center cursor-pointer shrink-0 transition">+ Foto<input type="file" accept="image/*" data-create-opt-img="1" class="hidden" /></label>
                   </div>
                   <div id="tryoutOptImgWrap1" class="hidden"></div>
@@ -663,6 +671,10 @@
                   <div class="flex items-center border border-slate-200 bg-slate-50/70 focus-within:bg-white focus-within:border-slate-900">
                     <span class="w-10 h-10 bg-slate-100 border-r border-slate-200 text-xs font-bold text-slate-700 flex items-center justify-center shrink-0">C</span>
                     <input id="tryoutOptC" type="text" placeholder="Pilihan C" class="w-full h-10 px-3 bg-transparent text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none" />
+                    <div class="tryout-tkp-pt-wrap hidden flex items-center border-l border-slate-200 bg-amber-50/70 px-1.5 h-10 shrink-0" title="Poin Pilihan C">
+                      <span class="text-[10px] font-bold text-amber-800 mr-1">Poin</span>
+                      <input id="tryoutTkpPoint2" type="number" min="0" max="10" value="3" class="w-11 h-7 px-1 border border-amber-300 bg-white text-xs font-bold text-center text-slate-900 tabular-nums focus:outline-none" />
+                    </div>
                     <label title="Upload Foto Pilihan C" class="h-10 px-2.5 border-l border-slate-200 bg-slate-100 hover:bg-slate-200 text-[11px] font-semibold text-slate-700 flex items-center cursor-pointer shrink-0 transition">+ Foto<input type="file" accept="image/*" data-create-opt-img="2" class="hidden" /></label>
                   </div>
                   <div id="tryoutOptImgWrap2" class="hidden"></div>
@@ -671,14 +683,22 @@
                   <div class="flex items-center border border-slate-200 bg-slate-50/70 focus-within:bg-white focus-within:border-slate-900">
                     <span class="w-10 h-10 bg-slate-100 border-r border-slate-200 text-xs font-bold text-slate-700 flex items-center justify-center shrink-0">D</span>
                     <input id="tryoutOptD" type="text" placeholder="Pilihan D" class="w-full h-10 px-3 bg-transparent text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none" />
+                    <div class="tryout-tkp-pt-wrap hidden flex items-center border-l border-slate-200 bg-amber-50/70 px-1.5 h-10 shrink-0" title="Poin Pilihan D">
+                      <span class="text-[10px] font-bold text-amber-800 mr-1">Poin</span>
+                      <input id="tryoutTkpPoint3" type="number" min="0" max="10" value="2" class="w-11 h-7 px-1 border border-amber-300 bg-white text-xs font-bold text-center text-slate-900 tabular-nums focus:outline-none" />
+                    </div>
                     <label title="Upload Foto Pilihan D" class="h-10 px-2.5 border-l border-slate-200 bg-slate-100 hover:bg-slate-200 text-[11px] font-semibold text-slate-700 flex items-center cursor-pointer shrink-0 transition">+ Foto<input type="file" accept="image/*" data-create-opt-img="3" class="hidden" /></label>
                   </div>
                   <div id="tryoutOptImgWrap3" class="hidden"></div>
                 </div>
-                <div class="sm:col-span-2 space-y-1.5">
+                <div class="space-y-1.5">
                   <div class="flex items-center border border-slate-200 bg-slate-50/70 focus-within:bg-white focus-within:border-slate-900">
                     <span class="w-10 h-10 bg-slate-100 border-r border-slate-200 text-xs font-bold text-slate-700 flex items-center justify-center shrink-0">E</span>
                     <input id="tryoutOptE" type="text" placeholder="Pilihan E" class="w-full h-10 px-3 bg-transparent text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none" />
+                    <div class="tryout-tkp-pt-wrap hidden flex items-center border-l border-slate-200 bg-amber-50/70 px-1.5 h-10 shrink-0" title="Poin Pilihan E">
+                      <span class="text-[10px] font-bold text-amber-800 mr-1">Poin</span>
+                      <input id="tryoutTkpPoint4" type="number" min="0" max="10" value="1" class="w-11 h-7 px-1 border border-amber-300 bg-white text-xs font-bold text-center text-slate-900 tabular-nums focus:outline-none" />
+                    </div>
                     <label title="Upload Foto Pilihan E" class="h-10 px-2.5 border-l border-slate-200 bg-slate-100 hover:bg-slate-200 text-[11px] font-semibold text-slate-700 flex items-center cursor-pointer shrink-0 transition">+ Foto<input type="file" accept="image/*" data-create-opt-img="4" class="hidden" /></label>
                   </div>
                   <div id="tryoutOptImgWrap4" class="hidden"></div>
@@ -1917,6 +1937,14 @@
       let pendingQuestionImages = [];
       let pendingOptionImages = ['', '', '', '', ''];
 
+      function syncCreateQuestionCategoryUI() {
+        const isTkp = (document.getElementById('tryoutQCategory')?.value || 'TWK') === 'TKP';
+        document.querySelectorAll('.tryout-non-tkp-field').forEach(el => el.classList.toggle('hidden', isTkp));
+        document.querySelectorAll('.tryout-tkp-pt-wrap').forEach(el => el.classList.toggle('hidden', !isTkp));
+      }
+      document.getElementById('tryoutQCategory')?.addEventListener('change', syncCreateQuestionCategoryUI);
+      syncCreateQuestionCategoryUI();
+
       function renderPendingOptionImage(optIdx) {
         const wrap = document.getElementById(`tryoutOptImgWrap${optIdx}`);
         if (!wrap) return;
@@ -2029,16 +2057,23 @@
           return;
         }
 
+        const isTkp = category === 'TKP';
+        const tkpPoints = isTkp
+          ? [0, 1, 2, 3, 4].map(i => Number(document.getElementById(`tryoutTkpPoint${i}`)?.value ?? (5 - i)))
+          : null;
         const newQ = {
           id: `soal-${Date.now()}`,
           category,
           question,
           options,
           explanation,
-          correctIndex: Number(document.getElementById('tryoutQCorrectIndex')?.value || 0),
+          correctIndex: isTkp
+            ? tkpPoints.indexOf(Math.max(...tkpPoints))
+            : Number(document.getElementById('tryoutQCorrectIndex')?.value || 0),
           pointCorrect: Number(document.getElementById('tryoutPointCorrect')?.value ?? 5),
           pointWrong: Number(document.getElementById('tryoutPointWrong')?.value ?? 0)
         };
+        if (tkpPoints) newQ.tkpPoints = tkpPoints;
         if (pendingQuestionImages.length) {
           newQ.images = [...pendingQuestionImages];
           newQ.image = pendingQuestionImages[0];
@@ -2055,6 +2090,7 @@
         renderAdminTryoutPackages();
         scheduleCloudPush();
         e.target.reset();
+        syncCreateQuestionCategoryUI();
         clearQuestionImagePreview();
         showToast(`Soal berhasil ditambahkan ke "${pkg.title}"!`);
       });
@@ -2396,17 +2432,17 @@
                         <option value="TKP" ${qCat === 'TKP' ? 'selected' : ''}>TKP</option>
                       </select>
                     </div>
-                    <div>
+                    <div data-inline-non-tkp class="${qCat === 'TKP' ? 'hidden ' : ''}">
                       <label class="block text-xs font-semibold text-slate-700 mb-1">Kunci</label>
                       <select data-inline-key class="w-full h-9 px-2.5 border border-slate-200 bg-white text-xs font-bold text-slate-900">
                         ${letters.map((l, li) => `<option value="${li}" ${correctIdx === li ? 'selected' : ''}>${l}</option>`).join('')}
                       </select>
                     </div>
-                    <div>
+                    <div data-inline-non-tkp class="${qCat === 'TKP' ? 'hidden ' : ''}">
                       <label class="block text-xs font-semibold text-emerald-700 mb-1">Point Benar</label>
                       <input data-inline-pt-ok type="number" min="0" max="100" value="${q.pointCorrect ?? 5}" class="w-full h-9 px-2.5 border border-slate-200 bg-white text-xs font-bold text-center tabular-nums" />
                     </div>
-                    <div>
+                    <div data-inline-non-tkp class="${qCat === 'TKP' ? 'hidden ' : ''}">
                       <label class="block text-xs font-semibold text-rose-700 mb-1">Point Salah</label>
                       <input data-inline-pt-no type="number" min="-50" max="100" value="${q.pointWrong ?? 0}" class="w-full h-9 px-2.5 border border-slate-200 bg-white text-xs font-bold text-center tabular-nums" />
                     </div>
@@ -2425,17 +2461,23 @@
                     <label class="block text-xs font-semibold text-slate-700 mb-1">Pertanyaan</label>
                     <textarea data-inline-q-text rows="3" class="w-full px-3 py-2 border border-slate-200 bg-white text-sm text-slate-900 focus:outline-none focus:border-slate-900"></textarea>
                   </div>
-                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                    ${letters.map((l, li) => `
-                      <div class="${li === 4 ? 'sm:col-span-2 ' : ''}space-y-1.5">
+                  <div class="grid grid-cols-1 gap-2">
+                    ${letters.map((l, li) => {
+                      const tkpVal = Array.isArray(q.tkpPoints) ? Number(q.tkpPoints[li] ?? (5 - li)) : (5 - li);
+                      return `
+                      <div class="space-y-1.5">
                         <div class="flex items-center border border-slate-200 bg-white focus-within:border-slate-900">
                           <span class="w-9 h-9 bg-slate-100 border-r border-slate-200 text-xs font-bold text-slate-700 flex items-center justify-center shrink-0">${l}</span>
                           <input data-inline-opt="${li}" type="text" placeholder="Pilihan ${l}" class="w-full h-9 px-3 bg-transparent text-sm text-slate-900 focus:outline-none" />
+                          <div data-inline-tkp-wrap class="${qCat === 'TKP' ? '' : 'hidden '}flex items-center border-l border-slate-200 bg-amber-50/70 px-1.5 h-9 shrink-0" title="Poin Pilihan ${l}">
+                            <span class="text-[10px] font-bold text-amber-800 mr-1">Poin</span>
+                            <input data-inline-tkp-pt="${li}" type="number" min="0" max="10" value="${tkpVal}" class="w-10 h-6 px-1 border border-amber-300 bg-white text-xs font-bold text-center text-slate-900 tabular-nums focus:outline-none" />
+                          </div>
                           <label title="Upload Foto Pilihan ${l}" class="h-9 px-2.5 border-l border-slate-200 bg-slate-100 hover:bg-slate-200 text-[11px] font-semibold text-slate-700 flex items-center cursor-pointer shrink-0 transition">+ Foto<input data-inline-opt-img="${li}" type="file" accept="image/*" class="hidden" /></label>
                         </div>
                         <div data-inline-opt-img-wrap="${li}" class="hidden"></div>
                       </div>
-                    `).join('')}
+                    `; }).join('')}
                   </div>
                   <div>
                     <label class="block text-xs font-semibold text-slate-700 mb-1">Pembahasan</label>
@@ -2524,6 +2566,12 @@
                 e.target.value = '';
               });
 
+              item.querySelector('[data-inline-cat]')?.addEventListener('change', (e) => {
+                const isTkp = e.target.value === 'TKP';
+                item.querySelectorAll('[data-inline-non-tkp]').forEach(el => el.classList.toggle('hidden', isTkp));
+                item.querySelectorAll('[data-inline-tkp-wrap]').forEach(el => el.classList.toggle('hidden', !isTkp));
+              });
+
               item.querySelector('[data-cancel-inline-q]')?.addEventListener('click', () => {
                 editingQuestionIndex = null;
                 renderAdminTryoutPackages();
@@ -2536,16 +2584,24 @@
                   showToast('Pertanyaan dan tiap pilihan A–E (teks atau foto) wajib diisi!', 'warn');
                   return;
                 }
+                const inlineCat = item.querySelector('[data-inline-cat]')?.value || 'TWK';
+                const isTkp = inlineCat === 'TKP';
+                const inlineTkpPoints = isTkp
+                  ? letters.map((_, li) => Number(item.querySelector(`[data-inline-tkp-pt="${li}"]`)?.value ?? (5 - li)))
+                  : null;
                 const updatedQ = {
                   id: q.id || `soal-${Date.now()}`,
-                  category: item.querySelector('[data-inline-cat]')?.value || 'TWK',
+                  category: inlineCat,
                   question: newText,
                   options: newOpts,
                   explanation: (item.querySelector('[data-inline-exp]')?.value || '').trim(),
-                  correctIndex: Number(item.querySelector('[data-inline-key]')?.value || 0),
+                  correctIndex: isTkp
+                    ? inlineTkpPoints.indexOf(Math.max(...inlineTkpPoints))
+                    : Number(item.querySelector('[data-inline-key]')?.value || 0),
                   pointCorrect: Number(item.querySelector('[data-inline-pt-ok]')?.value ?? 5),
                   pointWrong: Number(item.querySelector('[data-inline-pt-no]')?.value ?? 0)
                 };
+                if (inlineTkpPoints) updatedQ.tkpPoints = inlineTkpPoints;
                 if (inlineImages.length) {
                   updatedQ.images = [...inlineImages];
                   updatedQ.image = inlineImages[0];
@@ -2569,7 +2625,10 @@
               return;
             }
 
-            const ptsSummary = `Benar +${q.pointCorrect ?? 5} • Salah ${q.pointWrong ?? 0}`;
+            const isTkp = qCat === 'TKP';
+            const tkpPts = Array.isArray(q.tkpPoints) ? q.tkpPoints : [5, 4, 3, 2, 1];
+            const tkpMax = isTkp ? Math.max(...tkpPts.map(n => Number(n ?? 0))) : 5;
+            const ptsSummary = isTkp ? 'Poin Bertingkat (TKP)' : `Benar +${q.pointCorrect ?? 5} • Salah ${q.pointWrong ?? 0}`;
             item.innerHTML = `
               <div class="flex items-center justify-between gap-2 flex-wrap">
                 <div class="flex items-center gap-2 flex-wrap">
@@ -2593,8 +2652,11 @@
               ${qOpts.length ? `
                 <div class="space-y-2">
                   ${qOpts.map((optText, oIdx) => {
-                    const isKey = oIdx === correctIdx;
+                    const isKey = isTkp ? Number(tkpPts[oIdx] ?? 0) === tkpMax : oIdx === correctIdx;
                     const optImg = Array.isArray(q.optionImages) ? (q.optionImages[oIdx] || '') : '';
+                    const rightBadge = isTkp
+                      ? `<span class="px-2 py-0.5 ${isKey ? 'bg-emerald-600 text-white' : 'bg-amber-100 text-amber-900'} text-[10px] font-bold shrink-0 tabular-nums">${Number(tkpPts[oIdx] ?? 0)} Poin</span>`
+                      : (isKey ? '<span class="px-2 py-0.5 bg-emerald-600 text-white text-[10px] font-bold shrink-0">Kunci</span>' : '');
                     return `
                       <div class="flex items-start justify-between gap-3 px-3.5 py-2.5 border text-sm ${isKey ? 'border-emerald-300 bg-emerald-50/70 text-emerald-950 font-semibold' : 'border-slate-200 bg-slate-50/50 text-slate-700'}">
                         <div class="flex items-start gap-2.5">
@@ -2604,7 +2666,7 @@
                             ${optImg ? `<img src="${optImg}" alt="Gambar Pilihan ${letters[oIdx] || oIdx + 1}" class="max-h-48 w-auto object-contain" />` : ''}
                           </div>
                         </div>
-                        ${isKey ? '<span class="px-2 py-0.5 bg-emerald-600 text-white text-[10px] font-bold shrink-0">Kunci</span>' : ''}
+                        ${rightBadge}
                       </div>
                     `;
                   }).join('')}
