@@ -280,8 +280,12 @@
 
             <!-- Question Stem -->
             <div class="p-6 space-y-5">
-              <img id="currentQuestionImage" class="hidden max-h-64 object-contain" alt="Gambar Soal" />
-              <div id="currentQuestionText" class="text-slate-900 text-sm sm:text-base font-medium leading-relaxed select-none space-y-2"></div>
+              <div class="flex flex-col md:flex-row items-start gap-5">
+                <div id="currentQuestionImageBox" class="hidden bg-slate-50 border border-slate-200 p-3 flex flex-wrap gap-3 shrink-0 max-w-full md:max-w-[46%]">
+                  <img id="currentQuestionImage" class="max-h-64 w-auto object-contain" alt="Gambar Soal" />
+                </div>
+                <div id="currentQuestionText" class="flex-1 min-w-0 text-slate-900 text-sm sm:text-base font-medium leading-relaxed select-none space-y-2"></div>
+              </div>
 
               <!-- Options Container -->
               <div id="optionsContainer" class="space-y-2.5 pt-2"></div>
@@ -643,71 +647,80 @@
               </div>
 
               <div class="grid grid-cols-1 gap-2.5">
-                <div class="space-y-1.5">
-                  <div class="flex items-center border border-slate-200 bg-slate-50/70 focus-within:bg-white focus-within:border-slate-900">
-                    <span class="w-10 h-10 bg-slate-100 border-r border-slate-200 text-xs font-bold text-slate-700 flex items-center justify-center shrink-0">A</span>
-                    <input id="tryoutOptA" type="text" placeholder="Pilihan A" class="w-full h-10 px-3 bg-transparent text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none" />
-                    <div class="tryout-tkp-pt-wrap hidden flex items-center border-l border-slate-200 bg-amber-50/70 px-1.5 h-10 shrink-0" title="Poin Pilihan A">
-                      <span class="text-[10px] font-bold text-amber-800 mr-1">Poin</span>
-                      <input id="tryoutTkpPoint0" type="number" min="0" max="10" value="5" class="w-11 h-7 px-1 border border-amber-300 bg-white text-xs font-bold text-center text-slate-900 tabular-nums focus:outline-none" />
-                    </div>
-                    <label title="Upload Foto Pilihan A" class="h-10 px-2.5 border-l border-slate-200 bg-slate-100 hover:bg-slate-200 text-[11px] font-semibold text-slate-700 flex items-center cursor-pointer shrink-0 transition">+ Foto<input type="file" accept="image/*" data-create-opt-img="0" class="hidden" /></label>
+                <div class="flex items-stretch border border-slate-200 bg-slate-50/70 focus-within:bg-white focus-within:border-slate-900">
+                  <span class="w-10 min-h-10 bg-slate-100 border-r border-slate-200 text-xs font-bold text-slate-700 flex items-center justify-center shrink-0">A</span>
+                  <div class="flex-1 min-w-0 flex flex-col sm:flex-row items-start gap-2.5 p-2">
+                    <div id="tryoutOptImgWrap0" class="hidden shrink-0"></div>
+                    <textarea id="tryoutOptA" rows="1" placeholder="Pilihan A" class="w-full flex-1 min-w-0 py-0.5 bg-transparent text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none resize-none overflow-hidden"></textarea>
                   </div>
-                  <div id="tryoutOptImgWrap0" class="hidden"></div>
+                  <div class="tryout-tkp-pt-wrap hidden flex items-center border-l border-slate-200 bg-amber-50/70 px-1.5 min-h-10 shrink-0" title="Poin Pilihan A">
+                    <span class="text-[10px] font-bold text-amber-800 mr-1">Poin</span>
+                    <input id="tryoutTkpPoint0" type="number" min="0" max="10" value="5" class="w-11 h-7 px-1 border border-amber-300 bg-white text-xs font-bold text-center text-slate-900 tabular-nums focus:outline-none" />
+                  </div>
+                  <label title="Upload Foto Pilihan A" class="min-h-10 px-2.5 border-l border-slate-200 bg-slate-100 hover:bg-slate-200 text-[11px] font-semibold text-slate-700 flex items-center cursor-pointer shrink-0 transition">+ Foto<input type="file" accept="image/*" data-create-opt-img="0" class="hidden" /></label>
                 </div>
-                <div class="space-y-1.5">
-                  <div class="flex items-center border border-slate-200 bg-slate-50/70 focus-within:bg-white focus-within:border-slate-900">
-                    <span class="w-10 h-10 bg-slate-100 border-r border-slate-200 text-xs font-bold text-slate-700 flex items-center justify-center shrink-0">B</span>
-                    <input id="tryoutOptB" type="text" placeholder="Pilihan B" class="w-full h-10 px-3 bg-transparent text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none" />
-                    <div class="tryout-tkp-pt-wrap hidden flex items-center border-l border-slate-200 bg-amber-50/70 px-1.5 h-10 shrink-0" title="Poin Pilihan B">
-                      <span class="text-[10px] font-bold text-amber-800 mr-1">Poin</span>
-                      <input id="tryoutTkpPoint1" type="number" min="0" max="10" value="4" class="w-11 h-7 px-1 border border-amber-300 bg-white text-xs font-bold text-center text-slate-900 tabular-nums focus:outline-none" />
-                    </div>
-                    <label title="Upload Foto Pilihan B" class="h-10 px-2.5 border-l border-slate-200 bg-slate-100 hover:bg-slate-200 text-[11px] font-semibold text-slate-700 flex items-center cursor-pointer shrink-0 transition">+ Foto<input type="file" accept="image/*" data-create-opt-img="1" class="hidden" /></label>
+                <div class="flex items-stretch border border-slate-200 bg-slate-50/70 focus-within:bg-white focus-within:border-slate-900">
+                  <span class="w-10 min-h-10 bg-slate-100 border-r border-slate-200 text-xs font-bold text-slate-700 flex items-center justify-center shrink-0">B</span>
+                  <div class="flex-1 min-w-0 flex flex-col sm:flex-row items-start gap-2.5 p-2">
+                    <div id="tryoutOptImgWrap1" class="hidden shrink-0"></div>
+                    <textarea id="tryoutOptB" rows="1" placeholder="Pilihan B" class="w-full flex-1 min-w-0 py-0.5 bg-transparent text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none resize-none overflow-hidden"></textarea>
                   </div>
-                  <div id="tryoutOptImgWrap1" class="hidden"></div>
+                  <div class="tryout-tkp-pt-wrap hidden flex items-center border-l border-slate-200 bg-amber-50/70 px-1.5 min-h-10 shrink-0" title="Poin Pilihan B">
+                    <span class="text-[10px] font-bold text-amber-800 mr-1">Poin</span>
+                    <input id="tryoutTkpPoint1" type="number" min="0" max="10" value="4" class="w-11 h-7 px-1 border border-amber-300 bg-white text-xs font-bold text-center text-slate-900 tabular-nums focus:outline-none" />
+                  </div>
+                  <label title="Upload Foto Pilihan B" class="min-h-10 px-2.5 border-l border-slate-200 bg-slate-100 hover:bg-slate-200 text-[11px] font-semibold text-slate-700 flex items-center cursor-pointer shrink-0 transition">+ Foto<input type="file" accept="image/*" data-create-opt-img="1" class="hidden" /></label>
                 </div>
-                <div class="space-y-1.5">
-                  <div class="flex items-center border border-slate-200 bg-slate-50/70 focus-within:bg-white focus-within:border-slate-900">
-                    <span class="w-10 h-10 bg-slate-100 border-r border-slate-200 text-xs font-bold text-slate-700 flex items-center justify-center shrink-0">C</span>
-                    <input id="tryoutOptC" type="text" placeholder="Pilihan C" class="w-full h-10 px-3 bg-transparent text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none" />
-                    <div class="tryout-tkp-pt-wrap hidden flex items-center border-l border-slate-200 bg-amber-50/70 px-1.5 h-10 shrink-0" title="Poin Pilihan C">
-                      <span class="text-[10px] font-bold text-amber-800 mr-1">Poin</span>
-                      <input id="tryoutTkpPoint2" type="number" min="0" max="10" value="3" class="w-11 h-7 px-1 border border-amber-300 bg-white text-xs font-bold text-center text-slate-900 tabular-nums focus:outline-none" />
-                    </div>
-                    <label title="Upload Foto Pilihan C" class="h-10 px-2.5 border-l border-slate-200 bg-slate-100 hover:bg-slate-200 text-[11px] font-semibold text-slate-700 flex items-center cursor-pointer shrink-0 transition">+ Foto<input type="file" accept="image/*" data-create-opt-img="2" class="hidden" /></label>
+                <div class="flex items-stretch border border-slate-200 bg-slate-50/70 focus-within:bg-white focus-within:border-slate-900">
+                  <span class="w-10 min-h-10 bg-slate-100 border-r border-slate-200 text-xs font-bold text-slate-700 flex items-center justify-center shrink-0">C</span>
+                  <div class="flex-1 min-w-0 flex flex-col sm:flex-row items-start gap-2.5 p-2">
+                    <div id="tryoutOptImgWrap2" class="hidden shrink-0"></div>
+                    <textarea id="tryoutOptC" rows="1" placeholder="Pilihan C" class="w-full flex-1 min-w-0 py-0.5 bg-transparent text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none resize-none overflow-hidden"></textarea>
                   </div>
-                  <div id="tryoutOptImgWrap2" class="hidden"></div>
+                  <div class="tryout-tkp-pt-wrap hidden flex items-center border-l border-slate-200 bg-amber-50/70 px-1.5 min-h-10 shrink-0" title="Poin Pilihan C">
+                    <span class="text-[10px] font-bold text-amber-800 mr-1">Poin</span>
+                    <input id="tryoutTkpPoint2" type="number" min="0" max="10" value="3" class="w-11 h-7 px-1 border border-amber-300 bg-white text-xs font-bold text-center text-slate-900 tabular-nums focus:outline-none" />
+                  </div>
+                  <label title="Upload Foto Pilihan C" class="min-h-10 px-2.5 border-l border-slate-200 bg-slate-100 hover:bg-slate-200 text-[11px] font-semibold text-slate-700 flex items-center cursor-pointer shrink-0 transition">+ Foto<input type="file" accept="image/*" data-create-opt-img="2" class="hidden" /></label>
                 </div>
-                <div class="space-y-1.5">
-                  <div class="flex items-center border border-slate-200 bg-slate-50/70 focus-within:bg-white focus-within:border-slate-900">
-                    <span class="w-10 h-10 bg-slate-100 border-r border-slate-200 text-xs font-bold text-slate-700 flex items-center justify-center shrink-0">D</span>
-                    <input id="tryoutOptD" type="text" placeholder="Pilihan D" class="w-full h-10 px-3 bg-transparent text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none" />
-                    <div class="tryout-tkp-pt-wrap hidden flex items-center border-l border-slate-200 bg-amber-50/70 px-1.5 h-10 shrink-0" title="Poin Pilihan D">
-                      <span class="text-[10px] font-bold text-amber-800 mr-1">Poin</span>
-                      <input id="tryoutTkpPoint3" type="number" min="0" max="10" value="2" class="w-11 h-7 px-1 border border-amber-300 bg-white text-xs font-bold text-center text-slate-900 tabular-nums focus:outline-none" />
-                    </div>
-                    <label title="Upload Foto Pilihan D" class="h-10 px-2.5 border-l border-slate-200 bg-slate-100 hover:bg-slate-200 text-[11px] font-semibold text-slate-700 flex items-center cursor-pointer shrink-0 transition">+ Foto<input type="file" accept="image/*" data-create-opt-img="3" class="hidden" /></label>
+                <div class="flex items-stretch border border-slate-200 bg-slate-50/70 focus-within:bg-white focus-within:border-slate-900">
+                  <span class="w-10 min-h-10 bg-slate-100 border-r border-slate-200 text-xs font-bold text-slate-700 flex items-center justify-center shrink-0">D</span>
+                  <div class="flex-1 min-w-0 flex flex-col sm:flex-row items-start gap-2.5 p-2">
+                    <div id="tryoutOptImgWrap3" class="hidden shrink-0"></div>
+                    <textarea id="tryoutOptD" rows="1" placeholder="Pilihan D" class="w-full flex-1 min-w-0 py-0.5 bg-transparent text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none resize-none overflow-hidden"></textarea>
                   </div>
-                  <div id="tryoutOptImgWrap3" class="hidden"></div>
+                  <div class="tryout-tkp-pt-wrap hidden flex items-center border-l border-slate-200 bg-amber-50/70 px-1.5 min-h-10 shrink-0" title="Poin Pilihan D">
+                    <span class="text-[10px] font-bold text-amber-800 mr-1">Poin</span>
+                    <input id="tryoutTkpPoint3" type="number" min="0" max="10" value="2" class="w-11 h-7 px-1 border border-amber-300 bg-white text-xs font-bold text-center text-slate-900 tabular-nums focus:outline-none" />
+                  </div>
+                  <label title="Upload Foto Pilihan D" class="min-h-10 px-2.5 border-l border-slate-200 bg-slate-100 hover:bg-slate-200 text-[11px] font-semibold text-slate-700 flex items-center cursor-pointer shrink-0 transition">+ Foto<input type="file" accept="image/*" data-create-opt-img="3" class="hidden" /></label>
                 </div>
-                <div class="space-y-1.5">
-                  <div class="flex items-center border border-slate-200 bg-slate-50/70 focus-within:bg-white focus-within:border-slate-900">
-                    <span class="w-10 h-10 bg-slate-100 border-r border-slate-200 text-xs font-bold text-slate-700 flex items-center justify-center shrink-0">E</span>
-                    <input id="tryoutOptE" type="text" placeholder="Pilihan E" class="w-full h-10 px-3 bg-transparent text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none" />
-                    <div class="tryout-tkp-pt-wrap hidden flex items-center border-l border-slate-200 bg-amber-50/70 px-1.5 h-10 shrink-0" title="Poin Pilihan E">
-                      <span class="text-[10px] font-bold text-amber-800 mr-1">Poin</span>
-                      <input id="tryoutTkpPoint4" type="number" min="0" max="10" value="1" class="w-11 h-7 px-1 border border-amber-300 bg-white text-xs font-bold text-center text-slate-900 tabular-nums focus:outline-none" />
-                    </div>
-                    <label title="Upload Foto Pilihan E" class="h-10 px-2.5 border-l border-slate-200 bg-slate-100 hover:bg-slate-200 text-[11px] font-semibold text-slate-700 flex items-center cursor-pointer shrink-0 transition">+ Foto<input type="file" accept="image/*" data-create-opt-img="4" class="hidden" /></label>
+                <div class="flex items-stretch border border-slate-200 bg-slate-50/70 focus-within:bg-white focus-within:border-slate-900">
+                  <span class="w-10 min-h-10 bg-slate-100 border-r border-slate-200 text-xs font-bold text-slate-700 flex items-center justify-center shrink-0">E</span>
+                  <div class="flex-1 min-w-0 flex flex-col sm:flex-row items-start gap-2.5 p-2">
+                    <div id="tryoutOptImgWrap4" class="hidden shrink-0"></div>
+                    <textarea id="tryoutOptE" rows="1" placeholder="Pilihan E" class="w-full flex-1 min-w-0 py-0.5 bg-transparent text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none resize-none overflow-hidden"></textarea>
                   </div>
-                  <div id="tryoutOptImgWrap4" class="hidden"></div>
+                  <div class="tryout-tkp-pt-wrap hidden flex items-center border-l border-slate-200 bg-amber-50/70 px-1.5 min-h-10 shrink-0" title="Poin Pilihan E">
+                    <span class="text-[10px] font-bold text-amber-800 mr-1">Poin</span>
+                    <input id="tryoutTkpPoint4" type="number" min="0" max="10" value="1" class="w-11 h-7 px-1 border border-amber-300 bg-white text-xs font-bold text-center text-slate-900 tabular-nums focus:outline-none" />
+                  </div>
+                  <label title="Upload Foto Pilihan E" class="min-h-10 px-2.5 border-l border-slate-200 bg-slate-100 hover:bg-slate-200 text-[11px] font-semibold text-slate-700 flex items-center cursor-pointer shrink-0 transition">+ Foto<input type="file" accept="image/*" data-create-opt-img="4" class="hidden" /></label>
                 </div>
               </div>
 
-              <div>
-                <label for="tryoutQExplanation" class="block text-xs font-semibold text-slate-700 mb-1.5">Pembahasan</label>
-                <textarea id="tryoutQExplanation" rows="2" placeholder="Tuliskan pembahasan..." class="w-full px-3.5 py-2.5 border border-slate-200 bg-slate-50/70 text-sm text-slate-900 placeholder:text-slate-400 transition focus:bg-white focus:outline-none focus:border-slate-900 focus:ring-4 focus:ring-slate-900/5"></textarea>
+              <div class="space-y-2">
+                <div class="flex items-center justify-between gap-2">
+                  <label for="tryoutQExplanation" class="block text-xs font-semibold text-slate-700">Pembahasan</label>
+                  <label for="tryoutQExpImageFile" class="inline-flex items-center gap-1.5 px-3 py-1 border border-slate-200 bg-slate-50 hover:bg-slate-100 text-xs font-semibold text-slate-700 cursor-pointer transition">
+                    + Foto Pembahasan
+                  </label>
+                </div>
+                <input id="tryoutQExpImageFile" type="file" accept="image/*" multiple class="hidden" />
+                <div class="flex flex-col sm:flex-row items-start gap-3 p-3 border border-slate-200 bg-slate-50/70 transition focus-within:bg-white focus-within:border-slate-900 focus-within:ring-4 focus-within:ring-slate-900/5">
+                  <div id="tryoutQExpImagePreviewWrap" class="hidden flex flex-wrap gap-2.5 shrink-0"></div>
+                  <textarea id="tryoutQExplanation" rows="3" placeholder="Tuliskan pembahasan..." class="w-full flex-1 min-w-0 bg-transparent text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none resize-none overflow-hidden"></textarea>
+                </div>
               </div>
 
               <button type="submit" class="w-full h-10 px-4 bg-slate-900 hover:bg-slate-800 text-amber-400 font-semibold text-sm shadow-xs">
@@ -1499,22 +1512,25 @@
           : 'Benar +' + (q.pointCorrect ?? 5) + ' • Salah ' + (q.pointWrong ?? 0) + ' • Kosong 0';
       }
       const imgEl = document.getElementById('currentQuestionImage');
+      const imgBoxEl = document.getElementById('currentQuestionImageBox');
       if (imgEl) {
         const qImages = Array.isArray(q.images) && q.images.length ? q.images : (q.image ? [q.image] : []);
-        imgEl.parentElement?.querySelectorAll('.extra-exam-q-img').forEach(el => el.remove());
+        imgBoxEl?.querySelectorAll('.extra-exam-q-img').forEach(el => el.remove());
         if (qImages.length) {
           imgEl.src = qImages[0];
           imgEl.classList.remove('hidden');
+          imgBoxEl?.classList.remove('hidden');
           qImages.slice(1).forEach(src => {
             const extra = document.createElement('img');
             extra.src = src;
             extra.alt = 'Gambar Soal';
             extra.className = imgEl.className + ' extra-exam-q-img';
-            imgEl.parentElement?.insertBefore(extra, imgEl.nextSibling);
+            imgBoxEl?.appendChild(extra);
           });
         } else {
           imgEl.src = '';
           imgEl.classList.add('hidden');
+          imgBoxEl?.classList.add('hidden');
         }
       }
       if (textEl) textEl.textContent = q.question || q.text || '';
@@ -1536,10 +1552,14 @@
             : 'w-full text-left p-3.5 border border-slate-200 bg-white hover:border-slate-400 text-slate-800 text-sm flex items-start gap-3 transition';
           btn.innerHTML =
             '<span class="w-6 h-6 flex items-center justify-center text-xs font-bold shrink-0 ' + (isSelected ? 'bg-slate-900 text-amber-400' : 'bg-slate-100 text-slate-700') + '">' + letters[idx] + '</span>' +
-            '<div class="flex-1 space-y-2">' +
-              (optText ? '<span class="block">' + optText + '</span>' : '') +
-              (optImg ? '<img src="' + optImg + '" alt="Pilihan ' + letters[idx] + '" class="max-h-64 sm:max-h-72 w-auto object-contain" />' : '') +
-            '</div>';
+            (optImg
+              ? '<div class="flex-1 min-w-0 flex flex-col sm:flex-row items-start gap-3.5">' +
+                  '<div class="bg-slate-50 border border-slate-200 p-2 shrink-0">' +
+                    '<img src="' + optImg + '" alt="Pilihan ' + letters[idx] + '" class="max-h-56 sm:max-h-64 w-auto object-contain" />' +
+                  '</div>' +
+                  (optText ? '<span class="flex-1 min-w-0 leading-relaxed">' + optText + '</span>' : '') +
+                '</div>'
+              : '<div class="flex-1 min-w-0">' + (optText ? '<span class="block leading-relaxed">' + optText + '</span>' : '') + '</div>');
           btn.addEventListener('click', () => {
             activeExam.answers[activeExam.currentIndex] = idx;
             renderExamQuestion();
@@ -1768,6 +1788,7 @@
           `;
         }).join('');
 
+        const expImgs = Array.isArray(q.explanationImages) ? q.explanationImages : [];
         return `
           <div class="py-5 first:pt-0 last:pb-0 text-xs sm:text-sm space-y-3">
             <div class="flex flex-wrap items-center justify-between gap-2">
@@ -1781,7 +1802,19 @@
             ${revImgs.length ? `<div class="flex flex-wrap gap-2.5">${revImgs.map(src => `<img src="${src}" alt="Gambar Soal" class="max-h-48 object-contain" />`).join('')}</div>` : ''}
             <p class="text-slate-800 leading-relaxed">${q.question || q.text || ''}</p>
             ${opts.length ? `<div class="space-y-1.5">${optionsHtml}</div>` : ''}
-            <p class="text-slate-700 text-xs sm:text-sm p-3 bg-slate-50 border-l-2 border-amber-400"><strong>Pembahasan:</strong> ${q.explanation || '-'}</p>
+            <div class="text-slate-700 text-xs sm:text-sm p-3.5 bg-slate-50 border border-slate-200 border-l-2 border-l-amber-400">
+              ${expImgs.length ? `
+                <div class="flex flex-col sm:flex-row items-start gap-4">
+                  <div class="bg-white border border-slate-200 p-2 flex flex-wrap gap-2 shrink-0">
+                    ${expImgs.map(src => `<img src="${src}" alt="Gambar Pembahasan" class="max-h-56 w-auto object-contain" />`).join('')}
+                  </div>
+                  <div class="flex-1 min-w-0 leading-relaxed">
+                    <strong class="text-slate-900">Pembahasan:</strong>
+                    <p class="mt-1 whitespace-pre-line">${q.explanation || '-'}</p>
+                  </div>
+                </div>
+              ` : `<p class="leading-relaxed"><strong class="text-slate-900">Pembahasan:</strong> ${q.explanation || '-'}</p>`}
+            </div>
           </div>
         `;
       }).join('');
@@ -1936,6 +1969,7 @@
 
       let pendingQuestionImages = [];
       let pendingOptionImages = ['', '', '', '', ''];
+      let pendingExpImages = [];
 
       function syncCreateQuestionCategoryUI() {
         const isTkp = (document.getElementById('tryoutQCategory')?.value || 'TWK') === 'TKP';
@@ -2010,12 +2044,70 @@
         });
       }
 
+      function renderPendingExpImages() {
+        const wrapEl = document.getElementById('tryoutQExpImagePreviewWrap');
+        if (!wrapEl) return;
+        wrapEl.innerHTML = '';
+        if (!pendingExpImages.length) {
+          wrapEl.classList.add('hidden');
+          return;
+        }
+        wrapEl.classList.remove('hidden');
+        pendingExpImages.forEach((src, i) => {
+          const box = document.createElement('div');
+          box.className = 'relative inline-block';
+          box.innerHTML = `
+            <img src="${src}" alt="Preview Pembahasan ${i + 1}" class="h-24 w-auto object-contain" />
+            <button type="button" title="Hapus Foto Pembahasan" class="absolute -top-2 -right-2 w-5 h-5 bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold flex items-center justify-center shadow-xs transition">&times;</button>
+          `;
+          box.querySelector('button')?.addEventListener('click', () => {
+            pendingExpImages.splice(i, 1);
+            renderPendingExpImages();
+          });
+          wrapEl.appendChild(box);
+        });
+      }
+
+      function autoResizeTextarea(el) {
+        if (!el) return;
+        el.style.height = 'auto';
+        el.style.height = el.scrollHeight + 'px';
+      }
+
+      const createExpEl = document.getElementById('tryoutQExplanation');
+      createExpEl?.addEventListener('input', () => autoResizeTextarea(createExpEl));
+      ['tryoutOptA', 'tryoutOptB', 'tryoutOptC', 'tryoutOptD', 'tryoutOptE'].forEach(id => {
+        const el = document.getElementById(id);
+        el?.addEventListener('input', () => autoResizeTextarea(el));
+      });
+
+      document.getElementById('tryoutQExpImageFile')?.addEventListener('change', (e) => {
+        const files = Array.from(e.target.files || []);
+        if (!files.length) return;
+        files.forEach(file => {
+          const reader = new FileReader();
+          reader.onload = () => {
+            const res = String(reader.result || '');
+            if (res) {
+              pendingExpImages.push(res);
+              renderPendingExpImages();
+            }
+          };
+          reader.readAsDataURL(file);
+        });
+        e.target.value = '';
+      });
+
       function clearQuestionImagePreview() {
         pendingQuestionImages = [];
         pendingOptionImages = ['', '', '', '', ''];
+        pendingExpImages = [];
         const fileEl = document.getElementById('tryoutQImageFile');
         if (fileEl) fileEl.value = '';
+        const expFileEl = document.getElementById('tryoutQExpImageFile');
+        if (expFileEl) expFileEl.value = '';
         renderPendingQuestionImages();
+        renderPendingExpImages();
         [0, 1, 2, 3, 4].forEach(renderPendingOptionImage);
       }
 
@@ -2081,6 +2173,9 @@
         if (pendingOptionImages.some(Boolean)) {
           newQ.optionImages = [...pendingOptionImages];
         }
+        if (pendingExpImages.length) {
+          newQ.explanationImages = [...pendingExpImages];
+        }
 
         pkg.questions.push(newQ);
         if (pkg.questions !== questionBank) questionBank.push(newQ);
@@ -2090,6 +2185,11 @@
         renderAdminTryoutPackages();
         scheduleCloudPush();
         e.target.reset();
+        if (createExpEl) createExpEl.style.height = 'auto';
+        ['tryoutOptA', 'tryoutOptB', 'tryoutOptC', 'tryoutOptD', 'tryoutOptE'].forEach(id => {
+          const el = document.getElementById(id);
+          if (el) el.style.height = 'auto';
+        });
         syncCreateQuestionCategoryUI();
         clearQuestionImagePreview();
         showToast(`Soal berhasil ditambahkan ke "${pkg.title}"!`);
@@ -2411,6 +2511,7 @@
 
             if (editingQuestionIndex === idx) {
               let inlineImages = [...qImages];
+              let inlineExpImages = Array.isArray(q.explanationImages) ? [...q.explanationImages] : [];
               let inlineOptionImages = Array.isArray(q.optionImages)
                 ? [0, 1, 2, 3, 4].map(i => q.optionImages[i] || '')
                 : ['', '', '', '', ''];
@@ -2465,31 +2566,49 @@
                     ${letters.map((l, li) => {
                       const tkpVal = Array.isArray(q.tkpPoints) ? Number(q.tkpPoints[li] ?? (5 - li)) : (5 - li);
                       return `
-                      <div class="space-y-1.5">
-                        <div class="flex items-center border border-slate-200 bg-white focus-within:border-slate-900">
-                          <span class="w-9 h-9 bg-slate-100 border-r border-slate-200 text-xs font-bold text-slate-700 flex items-center justify-center shrink-0">${l}</span>
-                          <input data-inline-opt="${li}" type="text" placeholder="Pilihan ${l}" class="w-full h-9 px-3 bg-transparent text-sm text-slate-900 focus:outline-none" />
-                          <div data-inline-tkp-wrap class="${qCat === 'TKP' ? '' : 'hidden '}flex items-center border-l border-slate-200 bg-amber-50/70 px-1.5 h-9 shrink-0" title="Poin Pilihan ${l}">
-                            <span class="text-[10px] font-bold text-amber-800 mr-1">Poin</span>
-                            <input data-inline-tkp-pt="${li}" type="number" min="0" max="10" value="${tkpVal}" class="w-10 h-6 px-1 border border-amber-300 bg-white text-xs font-bold text-center text-slate-900 tabular-nums focus:outline-none" />
-                          </div>
-                          <label title="Upload Foto Pilihan ${l}" class="h-9 px-2.5 border-l border-slate-200 bg-slate-100 hover:bg-slate-200 text-[11px] font-semibold text-slate-700 flex items-center cursor-pointer shrink-0 transition">+ Foto<input data-inline-opt-img="${li}" type="file" accept="image/*" class="hidden" /></label>
+                      <div class="flex items-stretch border border-slate-200 bg-white focus-within:border-slate-900">
+                        <span class="w-9 min-h-9 bg-slate-100 border-r border-slate-200 text-xs font-bold text-slate-700 flex items-center justify-center shrink-0">${l}</span>
+                        <div class="flex-1 min-w-0 flex flex-col sm:flex-row items-start gap-2.5 p-2">
+                          <div data-inline-opt-img-wrap="${li}" class="hidden shrink-0"></div>
+                          <textarea data-inline-opt="${li}" rows="1" placeholder="Pilihan ${l}" class="w-full flex-1 min-w-0 py-0.5 bg-transparent text-sm text-slate-900 focus:outline-none resize-none overflow-hidden"></textarea>
                         </div>
-                        <div data-inline-opt-img-wrap="${li}" class="hidden"></div>
+                        <div data-inline-tkp-wrap class="${qCat === 'TKP' ? '' : 'hidden '}flex items-center border-l border-slate-200 bg-amber-50/70 px-1.5 min-h-9 shrink-0" title="Poin Pilihan ${l}">
+                          <span class="text-[10px] font-bold text-amber-800 mr-1">Poin</span>
+                          <input data-inline-tkp-pt="${li}" type="number" min="0" max="10" value="${tkpVal}" class="w-10 h-6 px-1 border border-amber-300 bg-white text-xs font-bold text-center text-slate-900 tabular-nums focus:outline-none" />
+                        </div>
+                        <label title="Upload Foto Pilihan ${l}" class="min-h-9 px-2.5 border-l border-slate-200 bg-slate-100 hover:bg-slate-200 text-[11px] font-semibold text-slate-700 flex items-center cursor-pointer shrink-0 transition">+ Foto<input data-inline-opt-img="${li}" type="file" accept="image/*" class="hidden" /></label>
                       </div>
                     `; }).join('')}
                   </div>
-                  <div>
-                    <label class="block text-xs font-semibold text-slate-700 mb-1">Pembahasan</label>
-                    <textarea data-inline-exp rows="2" placeholder="Tuliskan pembahasan..." class="w-full px-3 py-2 border border-slate-200 bg-white text-xs text-slate-900 focus:outline-none focus:border-slate-900"></textarea>
+                  <div class="space-y-2">
+                    <div class="flex items-center justify-between gap-2">
+                      <label class="block text-xs font-semibold text-slate-700">Pembahasan</label>
+                      <label class="inline-flex items-center gap-1.5 px-2.5 py-1 border border-slate-200 bg-white hover:bg-slate-100 text-xs font-semibold text-slate-700 cursor-pointer transition">
+                        + Foto Pembahasan
+                        <input data-inline-exp-img-input type="file" accept="image/*" multiple class="hidden" />
+                      </label>
+                    </div>
+                    <div class="flex flex-col sm:flex-row items-start gap-3 p-2.5 border border-slate-200 bg-white focus-within:border-slate-900">
+                      <div data-inline-exp-img-wrap class="flex flex-wrap gap-2.5 shrink-0 ${inlineExpImages.length ? '' : 'hidden'}"></div>
+                      <textarea data-inline-exp rows="3" placeholder="Tuliskan pembahasan..." class="w-full flex-1 min-w-0 bg-transparent text-xs text-slate-900 focus:outline-none resize-none overflow-hidden"></textarea>
+                    </div>
                   </div>
                 </div>
               `;
               item.querySelector('[data-inline-q-text]').value = q.question || q.text || '';
-              item.querySelector('[data-inline-exp]').value = q.explanation || '';
+              const inlineExpEl = item.querySelector('[data-inline-exp]');
+              if (inlineExpEl) {
+                inlineExpEl.value = q.explanation || '';
+                autoResizeTextarea(inlineExpEl);
+                inlineExpEl.addEventListener('input', () => autoResizeTextarea(inlineExpEl));
+              }
               letters.forEach((_, li) => {
                 const optEl = item.querySelector(`[data-inline-opt="${li}"]`);
-                if (optEl) optEl.value = qOpts[li] || '';
+                if (optEl) {
+                  optEl.value = qOpts[li] || '';
+                  autoResizeTextarea(optEl);
+                  optEl.addEventListener('input', () => autoResizeTextarea(optEl));
+                }
               });
 
               const renderInlineOptImg = (li) => {
@@ -2566,6 +2685,40 @@
                 e.target.value = '';
               });
 
+              const inlineExpWrap = item.querySelector('[data-inline-exp-img-wrap]');
+              const renderInlineExpImgs = () => {
+                if (!inlineExpWrap) return;
+                inlineExpWrap.innerHTML = '';
+                inlineExpWrap.classList.toggle('hidden', inlineExpImages.length === 0);
+                inlineExpImages.forEach((src, iIdx) => {
+                  const box = document.createElement('div');
+                  box.className = 'relative inline-block';
+                  box.innerHTML = `
+                    <img src="${src}" alt="Gambar Pembahasan" class="h-24 w-auto object-contain" />
+                    <button type="button" title="Hapus Foto Pembahasan" class="absolute -top-2 -right-2 w-5 h-5 bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold flex items-center justify-center shadow-xs transition">&times;</button>
+                  `;
+                  box.querySelector('button')?.addEventListener('click', () => {
+                    inlineExpImages.splice(iIdx, 1);
+                    renderInlineExpImgs();
+                  });
+                  inlineExpWrap.appendChild(box);
+                });
+              };
+              renderInlineExpImgs();
+
+              item.querySelector('[data-inline-exp-img-input]')?.addEventListener('change', (e) => {
+                const files = Array.from(e.target.files || []);
+                files.forEach(file => {
+                  const reader = new FileReader();
+                  reader.onload = () => {
+                    const res = String(reader.result || '');
+                    if (res) { inlineExpImages.push(res); renderInlineExpImgs(); }
+                  };
+                  reader.readAsDataURL(file);
+                });
+                e.target.value = '';
+              });
+
               item.querySelector('[data-inline-cat]')?.addEventListener('change', (e) => {
                 const isTkp = e.target.value === 'TKP';
                 item.querySelectorAll('[data-inline-non-tkp]').forEach(el => el.classList.toggle('hidden', isTkp));
@@ -2608,6 +2761,9 @@
                 }
                 if (inlineOptionImages.some(Boolean)) {
                   updatedQ.optionImages = [...inlineOptionImages];
+                }
+                if (inlineExpImages.length) {
+                  updatedQ.explanationImages = [...inlineExpImages];
                 }
                 activePkg.questions[idx] = updatedQ;
                 const qbIdx = questionBank.findIndex(qb => qb.id === updatedQ.id);
@@ -2672,9 +2828,19 @@
                   }).join('')}
                 </div>
               ` : ''}
-              ${q.explanation ? `
-                <div class="text-xs text-slate-600 pl-3 border-l-2 border-slate-300 leading-relaxed">
-                  <strong class="text-slate-800">Pembahasan:</strong> ${q.explanation}
+              ${(q.explanation || (Array.isArray(q.explanationImages) && q.explanationImages.length)) ? `
+                <div class="text-xs text-slate-600 p-3 bg-slate-50 border border-slate-200 border-l-2 border-l-amber-400 leading-relaxed">
+                  ${Array.isArray(q.explanationImages) && q.explanationImages.length ? `
+                    <div class="flex flex-col sm:flex-row items-start gap-3.5">
+                      <div class="bg-white border border-slate-200 p-2 flex flex-wrap gap-2 shrink-0">
+                        ${q.explanationImages.map(src => `<img src="${src}" alt="Gambar Pembahasan" class="max-h-48 w-auto object-contain" />`).join('')}
+                      </div>
+                      <div class="flex-1 min-w-0">
+                        <strong class="text-slate-800">Pembahasan:</strong>
+                        ${q.explanation ? `<p class="mt-1 whitespace-pre-line">${q.explanation}</p>` : ''}
+                      </div>
+                    </div>
+                  ` : `<div><strong class="text-slate-800">Pembahasan:</strong> ${q.explanation}</div>`}
                 </div>
               ` : ''}
             `;
