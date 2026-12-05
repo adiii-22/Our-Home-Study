@@ -1156,6 +1156,14 @@
       }, 3500);
     }
 
+    function autoResizeTextarea(el) {
+      if (!el) return;
+      el.style.height = 'auto';
+      if (el.scrollHeight > 0) {
+        el.style.height = el.scrollHeight + 'px';
+      }
+    }
+
     function ensureTryoutPackagesInitialized() {
       if (!Array.isArray(questionBank)) questionBank = [];
       if (!Array.isArray(tryoutPackages)) tryoutPackages = [];
@@ -2068,12 +2076,6 @@
         });
       }
 
-      function autoResizeTextarea(el) {
-        if (!el) return;
-        el.style.height = 'auto';
-        el.style.height = el.scrollHeight + 'px';
-      }
-
       const createExpEl = document.getElementById('tryoutQExplanation');
       createExpEl?.addEventListener('input', () => autoResizeTextarea(createExpEl));
       ['tryoutOptA', 'tryoutOptB', 'tryoutOptC', 'tryoutOptD', 'tryoutOptE'].forEach(id => {
@@ -2599,14 +2601,12 @@
               const inlineExpEl = item.querySelector('[data-inline-exp]');
               if (inlineExpEl) {
                 inlineExpEl.value = q.explanation || '';
-                autoResizeTextarea(inlineExpEl);
                 inlineExpEl.addEventListener('input', () => autoResizeTextarea(inlineExpEl));
               }
               letters.forEach((_, li) => {
                 const optEl = item.querySelector(`[data-inline-opt="${li}"]`);
                 if (optEl) {
                   optEl.value = qOpts[li] || '';
-                  autoResizeTextarea(optEl);
                   optEl.addEventListener('input', () => autoResizeTextarea(optEl));
                 }
               });
@@ -2778,6 +2778,8 @@
               });
 
               qListEl.appendChild(item);
+              if (inlineExpEl) autoResizeTextarea(inlineExpEl);
+              letters.forEach((_, li) => autoResizeTextarea(item.querySelector(`[data-inline-opt="${li}"]`)));
               return;
             }
 
